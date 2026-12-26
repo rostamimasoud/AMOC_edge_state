@@ -1,0 +1,122 @@
+OFFLINE SCORING OF A STATIONARITY CHECK FOR THE SAMPLED UNCERTAINTY EXPONENT, 26 NOV 2026 (design stage; no new runs)
+Script: scripts/analysis/acceptance_check_scoring.py (rule in its header). Data: the stored f curves of the B2 design runs (sampled labels
+and noiseless shares, 10 replicates per condition, 1e5 pairs per eps, eps = 2^-1 .. 2^-30; results/g2b_b2_transfer_2026-11-26.txt) and
+the B1 diagnosis curves (4e6 pairs per eps to 2^-26, (50,48) and (100,98) with 1e6 pairs to 2^-20) with simulated binomial noise of
+1e5 pairs per eps (40 synthetic replicates; band-to-band noise not simulated, so B1 is scored with less noise than a real run).
+Check: after the plateau cut, scan blocks of 15 grid points from the top; the estimate of a block is the mean plain slope of its 7
+shifted 9-point windows, its trend T the mean of shifts 4..6 minus the mean of shifts 0..2; accept the first block with
+|T| <= tau |estimate|, otherwise "not resolvable". "false" = accepted with a relative error above 10 (30) percent, as a share of all curves.
+
+tau = 0.1
+  B2 d16 (3,1.010) g=0       a=0.0091 acc 0.80 | med|err|  11.7% max|err|   57.0% | false>10% 0.40 >30% 0.20 | start k 7.5   [noiseless: med|err|   2.4% max|err|   10.5% | false>10% 0.20 >30% 0.00 | start k 7]
+  B2 d16 (3,1.010) g=1       a=0.0091 acc 0.90 | med|err|  14.5% max|err|   61.2% | false>10% 0.60 >30% 0.30 | start k 10   [noiseless: med|err|   2.5% max|err|    8.3% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (3,1.010) g=0        a=0.0091 acc 0.80 | med|err|  34.4% max|err|   40.4% | false>10% 0.60 >30% 0.60 | start k 13.0   [noiseless: med|err|   3.1% max|err|    5.1% | false>10% 0.00 >30% 0.00 | start k 8]
+  B2 d8 (3,1.010) g=1        a=0.0091 acc 0.70 | med|err|  21.8% max|err|   61.3% | false>10% 0.60 >30% 0.30 | start k 12   [noiseless: med|err|   4.3% max|err|    7.0% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (3,1.010) g=10       a=0.0091 acc 0.80 | med|err|  19.6% max|err|   57.6% | false>10% 0.70 >30% 0.20 | start k 11.5   [noiseless: med|err|   2.5% max|err|    4.9% | false>10% 0.00 >30% 0.00 | start k 11.0]
+  B2 d8 (3,1.100) g=0        a=0.0868 acc 1.00 | med|err|   5.5% max|err|   11.2% | false>10% 0.20 >30% 0.00 | start k 5.0   [noiseless: med|err|   6.0% max|err|    7.3% | false>10% 0.00 >30% 0.00 | start k 5.0]
+  B2 d8 (3,1.100) g=1        a=0.0868 acc 1.00 | med|err|   1.8% max|err|    4.1% | false>10% 0.00 >30% 0.00 | start k 4.0   [noiseless: med|err|   0.6% max|err|    2.0% | false>10% 0.00 >30% 0.00 | start k 4.0]
+  B2 d8 (3,1.100) g=10       a=0.0868 acc 1.00 | med|err|   2.8% max|err|    4.8% | false>10% 0.00 >30% 0.00 | start k 8.0   [noiseless: med|err|   3.3% max|err|    4.0% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (3,1.300) g=0        a=0.2388 acc 1.00 | med|err|   5.3% max|err|    8.1% | false>10% 0.00 >30% 0.00 | start k 5.0   [noiseless: med|err|   4.8% max|err|    5.4% | false>10% 0.00 >30% 0.00 | start k 5.0]
+  B2 d8 (3,1.300) g=1        a=0.2388 acc 1.00 | med|err|   2.1% max|err|    3.3% | false>10% 0.00 >30% 0.00 | start k 3.0   [noiseless: med|err|   2.1% max|err|    3.9% | false>10% 0.00 >30% 0.00 | start k 3.0]
+  B2 d8 (3,1.300) g=10       a=0.2388 acc 1.00 | med|err|   1.8% max|err|    4.9% | false>10% 0.00 >30% 0.00 | start k 8.0   [noiseless: med|err|   1.7% max|err|    6.1% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (3,1.600) g=0        a=0.4278 acc 1.00 | med|err|   7.0% max|err|   11.7% | false>10% 0.40 >30% 0.00 | start k 4.0   [noiseless: med|err|   7.1% max|err|    7.4% | false>10% 0.00 >30% 0.00 | start k 4.0]
+  B2 d8 (3,1.600) g=1        a=0.4278 acc 1.00 | med|err|   2.0% max|err|    2.6% | false>10% 0.00 >30% 0.00 | start k 2.0   [noiseless: med|err|   1.7% max|err|    2.3% | false>10% 0.00 >30% 0.00 | start k 2.0]
+  B2 d8 (3,1.600) g=10       a=0.4278 acc 1.00 | med|err|   1.7% max|err|    9.6% | false>10% 0.00 >30% 0.00 | start k 9.0   [noiseless: med|err|   4.0% max|err|    4.7% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (20,1.050) g=0       a=0.0163 acc 1.00 | med|err|  11.0% max|err|   28.4% | false>10% 0.60 >30% 0.00 | start k 6.0   [noiseless: med|err|   2.1% max|err|    5.0% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (20,1.050) g=1       a=0.0163 acc 1.00 | med|err|   6.6% max|err|   12.2% | false>10% 0.30 >30% 0.00 | start k 8.0   [noiseless: med|err|   4.5% max|err|    7.4% | false>10% 0.00 >30% 0.00 | start k 6.0]
+  B2 d8 (20,1.050) g=10      a=0.0163 acc 0.90 | med|err|  11.3% max|err|   23.9% | false>10% 0.60 >30% 0.00 | start k 10   [noiseless: med|err|   4.8% max|err|   10.3% | false>10% 0.10 >30% 0.00 | start k 10.0]
+  B1 (4,2) K=26              a=0.5000 acc 1.00 | med|err|   4.8% max|err|    5.8% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (6,4) K=26              a=0.2263 acc 1.00 | med|err|   3.3% max|err|    3.8% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (10,2) K=26             a=0.6990 acc 1.00 | med|err|  10.1% max|err|   11.3% | false>10% 0.57 >30% 0.00 | start k 2.0
+  B1 (10,4) K=26             a=0.3979 acc 1.00 | med|err|   3.6% max|err|    4.6% | false>10% 0.00 >30% 0.00 | start k 3.0
+  B1 (10,6) K=26             a=0.2218 acc 1.00 | med|err|   1.7% max|err|    2.6% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (10,8) K=26             a=0.0969 acc 1.00 | med|err|   1.7% max|err|    2.7% | false>10% 0.00 >30% 0.00 | start k 5.0
+  B1 (20,18) K=26            a=0.0352 acc 1.00 | med|err|   2.7% max|err|    6.0% | false>10% 0.00 >30% 0.00 | start k 6.0
+  B1 (50,48) K=20            a=0.0104 acc 0.00 | not resolvable in every curve
+  B1 (100,98) K=20           a=0.0044 acc 0.00 | not resolvable in every curve
+tau = 0.2
+  B2 d16 (3,1.010) g=0       a=0.0091 acc 1.00 | med|err|  14.9% max|err|   57.0% | false>10% 0.60 >30% 0.20 | start k 5   [noiseless: med|err|   2.4% max|err|   12.4% | false>10% 0.20 >30% 0.00 | start k 5]
+  B2 d16 (3,1.010) g=1       a=0.0091 acc 1.00 | med|err|  24.3% max|err|   61.2% | false>10% 0.70 >30% 0.50 | start k 7.0   [noiseless: med|err|   5.1% max|err|   11.3% | false>10% 0.10 >30% 0.00 | start k 7.0]
+  B2 d8 (3,1.010) g=0        a=0.0091 acc 0.80 | med|err|  27.2% max|err|   40.4% | false>10% 0.60 >30% 0.40 | start k 13.0   [noiseless: med|err|   3.1% max|err|    5.9% | false>10% 0.00 >30% 0.00 | start k 7]
+  B2 d8 (3,1.010) g=1        a=0.0091 acc 0.90 | med|err|  21.8% max|err|   61.3% | false>10% 0.70 >30% 0.30 | start k 10   [noiseless: med|err|   4.3% max|err|    7.0% | false>10% 0.00 >30% 0.00 | start k 7.0]
+  B2 d8 (3,1.010) g=10       a=0.0091 acc 0.80 | med|err|  19.6% max|err|   66.8% | false>10% 0.70 >30% 0.20 | start k 10.5   [noiseless: med|err|   2.5% max|err|    9.0% | false>10% 0.00 >30% 0.00 | start k 11.0]
+  B2 d8 (3,1.100) g=0        a=0.0868 acc 1.00 | med|err|  12.4% max|err|   17.7% | false>10% 0.70 >30% 0.00 | start k 3.0   [noiseless: med|err|   9.1% max|err|   14.1% | false>10% 0.10 >30% 0.00 | start k 4.0]
+  B2 d8 (3,1.100) g=1        a=0.0868 acc 1.00 | med|err|   1.8% max|err|    4.1% | false>10% 0.00 >30% 0.00 | start k 4.0   [noiseless: med|err|   0.6% max|err|    2.0% | false>10% 0.00 >30% 0.00 | start k 4.0]
+  B2 d8 (3,1.100) g=10       a=0.0868 acc 1.00 | med|err|   2.8% max|err|   10.2% | false>10% 0.10 >30% 0.00 | start k 8.0   [noiseless: med|err|   3.3% max|err|    4.0% | false>10% 0.00 >30% 0.00 | start k 8.0]
+  B2 d8 (3,1.300) g=0        a=0.2388 acc 1.00 | med|err|  13.6% max|err|   14.3% | false>10% 0.90 >30% 0.00 | start k 2.0   [noiseless: med|err|  13.0% max|err|   13.4% | false>10% 1.00 >30% 0.00 | start k 2.0]
+  B2 d8 (3,1.300) g=1        a=0.2388 acc 1.00 | med|err|   3.3% max|err|    4.2% | false>10% 0.00 >30% 0.00 | start k 2.0   [noiseless: med|err|   3.1% max|err|    3.9% | false>10% 0.00 >30% 0.00 | start k 2.0]
+  B2 d8 (3,1.300) g=10       a=0.2388 acc 1.00 | med|err|   5.0% max|err|    6.4% | false>10% 0.00 >30% 0.00 | start k 7.0   [noiseless: med|err|   5.3% max|err|    6.7% | false>10% 0.00 >30% 0.00 | start k 7.0]
+  B2 d8 (3,1.600) g=0        a=0.4278 acc 1.00 | med|err|  10.6% max|err|   11.7% | false>10% 0.80 >30% 0.00 | start k 2.0   [noiseless: med|err|  10.9% max|err|   11.2% | false>10% 1.00 >30% 0.00 | start k 2.0]
+  B2 d8 (3,1.600) g=1        a=0.4278 acc 1.00 | med|err|   2.0% max|err|    2.6% | false>10% 0.00 >30% 0.00 | start k 2.0   [noiseless: med|err|   1.7% max|err|    2.3% | false>10% 0.00 >30% 0.00 | start k 2.0]
+  B2 d8 (3,1.600) g=10       a=0.4278 acc 1.00 | med|err|   7.3% max|err|   46.6% | false>10% 0.20 >30% 0.10 | start k 7.0   [noiseless: med|err|   7.6% max|err|    8.4% | false>10% 0.00 >30% 0.00 | start k 7.0]
+  B2 d8 (20,1.050) g=0       a=0.0163 acc 1.00 | med|err|  22.6% max|err|   36.8% | false>10% 0.90 >30% 0.20 | start k 2.5   [noiseless: med|err|   6.4% max|err|   22.7% | false>10% 0.40 >30% 0.00 | start k 4.5]
+  B2 d8 (20,1.050) g=1       a=0.0163 acc 1.00 | med|err|   5.2% max|err|   11.6% | false>10% 0.20 >30% 0.00 | start k 6.5   [noiseless: med|err|   4.5% max|err|    7.4% | false>10% 0.00 >30% 0.00 | start k 6.0]
+  B2 d8 (20,1.050) g=10      a=0.0163 acc 1.00 | med|err|  10.2% max|err|   23.9% | false>10% 0.50 >30% 0.00 | start k 10.0   [noiseless: med|err|  12.1% max|err|   19.9% | false>10% 0.60 >30% 0.00 | start k 9.0]
+  B1 (4,2) K=26              a=0.5000 acc 1.00 | med|err|   4.8% max|err|    5.8% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (6,4) K=26              a=0.2263 acc 1.00 | med|err|   3.3% max|err|    3.8% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (10,2) K=26             a=0.6990 acc 1.00 | med|err|  10.4% max|err|   11.3% | false>10% 0.82 >30% 0.00 | start k 2.0
+  B1 (10,4) K=26             a=0.3979 acc 1.00 | med|err|   3.6% max|err|    4.6% | false>10% 0.00 >30% 0.00 | start k 3.0
+  B1 (10,6) K=26             a=0.2218 acc 1.00 | med|err|   1.7% max|err|    2.6% | false>10% 0.00 >30% 0.00 | start k 4.0
+  B1 (10,8) K=26             a=0.0969 acc 1.00 | med|err|   1.7% max|err|    2.7% | false>10% 0.00 >30% 0.00 | start k 5.0
+  B1 (20,18) K=26            a=0.0352 acc 1.00 | med|err|   2.7% max|err|    6.0% | false>10% 0.00 >30% 0.00 | start k 6.0
+  B1 (50,48) K=20            a=0.0104 acc 0.00 | not resolvable in every curve
+  B1 (100,98) K=20           a=0.0044 acc 0.00 | not resolvable in every curve
+
+READING
+- Without label noise the check works: with tau = 0.1 the accepted estimates of every B2 condition, including the slow crossovers
+  with g = 10, are within 2 to 7 percent (largest 10.5 percent).
+- With the noise of 1e5 pairs per eps and tau = 0.1 the accepted estimates stay within 12 percent for alpha >= 0.035 on B1 (binomial
+  noise only) and alpha >= 0.087 on B2. For alpha 0.009 to 0.016 the check accepts, in 30 to 70 percent of the curves, an estimate off
+  by more than 10 percent (up to 61 percent): the noise hides the trend. At 1e5 pairs the check does not separate a slow crossover
+  from a settled estimate in the range of alpha of the foundation model (0.001 to 0.04).
+- tau = 0.2 accepts earlier blocks and is worse (errors of 10 to 14 percent from the pre-asymptotic range at s = 3, g = 0).
+- B1 (50,48) and (100,98) are never accepted because their curves end at 2^-20 (grid too short for the late plateau exit); this says
+  nothing about the check.
+- Limit to report: at 1e5 pairs per eps no estimator tested here gives a validated estimate of alpha below about 0.03; the check
+  would need a noise of the block trend well below 10 percent of alpha, which at alpha near 0.01 means tens of times more pairs.
+  A surviving rule would need fresh hold-out maps of both families (the 80 B1 maps of G2-A have been read).
+
+ADDENDUM 26 NOV 2026, 09:05 (the text above is unchanged; it corrects the last three bullets of the reading)
+Decomposition of the errors of the accepted blocks (scripts/analysis/acceptance_check_decomposition.py; output below): the noiseless estimate
+at the same block start gives the systematic part, the label estimate minus it the noise part.
+B2 (tau = 0.1): per condition: accepted share; mean f in the accepted blocks; signed rel. error mean; abs sd of the accepted
+    label estimate over replicates; systematic part (noiseless at the same block) mean rel. error; noise part (label - noiseless) abs sd
+  d8 ( 3,1.010) g=0    a=0.0091 acc 0.8 | f 0.024 | signed   +4.7% | abs sd 0.0033 | systematic   +1.1% | noise abs sd 0.0031
+  d8 ( 3,1.010) g=1    a=0.0091 acc 0.7 | f 0.025 | signed   +8.4% | abs sd 0.0031 | systematic   +5.7% | noise abs sd 0.0026
+  d8 ( 3,1.010) g=10   a=0.0091 acc 0.8 | f 0.025 | signed  +14.8% | abs sd 0.0024 | systematic   +2.6% | noise abs sd 0.0020
+  d16 ( 3,1.010) g=0    a=0.0091 acc 0.8 | f 0.025 | signed   +6.5% | abs sd 0.0031 | systematic   -1.1% | noise abs sd 0.0028
+  d16 ( 3,1.010) g=1    a=0.0091 acc 0.9 | f 0.025 | signed  +17.4% | abs sd 0.0027 | systematic   +6.2% | noise abs sd 0.0024
+  d8 (20,1.050) g=0    a=0.0163 acc 1.0 | f 0.039 | signed   -9.9% | abs sd 0.0018 | systematic   -7.5% | noise abs sd 0.0013
+  d8 (20,1.050) g=1    a=0.0163 acc 1.0 | f 0.039 | signed   -0.7% | abs sd 0.0013 | systematic   +2.9% | noise abs sd 0.0013
+  d8 (20,1.050) g=10   a=0.0163 acc 0.9 | f 0.038 | signed   +1.0% | abs sd 0.0024 | systematic   +6.4% | noise abs sd 0.0016
+  d8 ( 3,1.100) g=0    a=0.0868 acc 1.0 | f 0.050 | signed   -6.1% | abs sd 0.0029 | systematic   -5.6% | noise abs sd 0.0011
+  d8 ( 3,1.100) g=1    a=0.0868 acc 1.0 | f 0.052 | signed   +0.5% | abs sd 0.0021 | systematic   +0.8% | noise abs sd 0.0016
+  d8 ( 3,1.100) g=10   a=0.0868 acc 1.0 | f 0.040 | signed   +2.2% | abs sd 0.0020 | systematic   +2.2% | noise abs sd 0.0008
+  d8 ( 3,1.300) g=0    a=0.2388 acc 1.0 | f 0.038 | signed   -4.9% | abs sd 0.0055 | systematic   -5.1% | noise abs sd 0.0028
+  d8 ( 3,1.300) g=1    a=0.2388 acc 1.0 | f 0.049 | signed   -2.1% | abs sd 0.0017 | systematic   -2.1% | noise abs sd 0.0015
+  d8 ( 3,1.300) g=10   a=0.2388 acc 1.0 | f 0.024 | signed   +2.1% | abs sd 0.0032 | systematic   +2.8% | noise abs sd 0.0026
+  d8 ( 3,1.600) g=0    a=0.4278 acc 1.0 | f 0.035 | signed   -8.2% | abs sd 0.0107 | systematic   -8.6% | noise abs sd 0.0034
+  d8 ( 3,1.600) g=1    a=0.4278 acc 1.0 | f 0.052 | signed   -1.9% | abs sd 0.0031 | systematic   -1.7% | noise abs sd 0.0028
+  d8 ( 3,1.600) g=10   a=0.4278 acc 1.0 | f 0.008 | signed   +2.3% | abs sd 0.0126 | systematic   +3.0% | noise abs sd 0.0058
+
+B1 (binomial noise of 1e5 pairs, 40 replicates): block of the first accepted noiseless block; mean f there; abs sd of the block estimate
+  (  4,  2) a=0.5000 block  4 | f 0.113 | abs sd 0.0021 | rel sd   0.4%
+  (  6,  4) a=0.2263 block  4 | f 0.216 | abs sd 0.0008 | rel sd   0.3%
+  ( 10,  8) a=0.0969 block  5 | f 0.317 | abs sd 0.0006 | rel sd   0.6%
+  ( 20, 18) a=0.0352 block  6 | f 0.415 | abs sd 0.0004 | rel sd   1.1%
+  ( 10,  2) a=0.6990 block  2 | f 0.122 | abs sd 0.0038 | rel sd   0.6%
+  ( 10,  4) a=0.3979 block  3 | f 0.140 | abs sd 0.0015 | rel sd   0.4%
+  ( 10,  6) a=0.2218 block  4 | f 0.200 | abs sd 0.0009 | rel sd   0.4%
+  ( 50, 48) a=0.0104  no accepted block on the curve
+  (100, 98) a=0.0044  no accepted block on the curve
+- The check removes the systematic error: at the accepted blocks the systematic part lies between -8.6 and +6.4 percent in all 17 B2
+  conditions (-1.1 to +6.2 percent at alpha = 0.009). The large errors at low alpha are noise of the estimate, which an interval of the
+  block could cover; "the noise hides the trend" above is replaced by this.
+- The noise of the block estimate is roughly absolute and set by the level of f, N and the band spread: absolute sd 0.0013 to 0.013 on
+  B2, where f in the accepted blocks is only 0.008 to 0.05, and 0.0004 to 0.004 on B1 (binomial noise only), where f is 0.11 to 0.42.
+  The G2-A run on B1 (f near 0.5, band noise included) had a relative sd of about 5 percent at alpha 0.004 to 0.01, that is 0.0002 to
+  0.0005 absolute. The measurable alpha is therefore set by the noise level of the system; the statement
+  "no estimator gives a validated estimate below about 0.03" and the thresholds 0.035 and 0.087 are withdrawn (B2 has no map between
+  alpha 0.016 and 0.087, so 0.087 marks a gap of the design).
+- Selection effect: the check accepts more easily when the estimate is large (|T| <= tau |estimate|); at alpha = 0.009 the signed
+  error of the accepted estimates is +5 to +17 percent while their systematic part is -1 to +6 percent.

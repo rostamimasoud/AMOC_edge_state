@@ -1,0 +1,41 @@
+PASS TEST OF THE REBUILT BOX MODEL M2 (THREE-BOX REDUCTION OF ALKHAYUON ET AL. 2019)
+Written 26 Nov 2026 before any run of the rebuilt model and committed before the first run; the run uses this file as its only
+specification. Rules of M2 beyond this test are in a second decision-rule file (draft, notes of the project folder); decision-rule
+file 1 (model M1) is not touched.
+
+SOURCE
+Alkhayuon H, Ashwin P, Jackson LC, Quinn C, Wood RA. 2019 Basin bifurcations, oscillatory instability and rate-induced thresholds for
+Atlantic meridional overturning circulation in a global oceanic box model. Proc. R. Soc. A 475, 20190051 (DOI 10.1098/rspa.2019.0051).
+Text used: arXiv:1901.10111v2 (11 Apr 2019), data/literature/alkhayuon2019_basinbifurcations/paper.txt of the project folder; the journal
+version was not compared (no download while the disk is full). The model is the five-box model of Wood et al. calibrated to FAMOUS; M2 is
+its three-box reduction, Eqs. (8) and (9) of the paper.
+
+MODEL AS IT WILL BE IMPLEMENTED (fixed before the run; no parameter is fitted to the targets)
+- State (S_N, S_T); S_S and S_B fixed at the values of Table 3 (1 x CO2) or Table 5 (2 x CO2); S_IP from the conservation of salt, Eq. (6),
+  with the total C computed from the salinities of the same table.
+- q = lambda [alpha (T_S - T_0) + beta (S_N - S_S)] / (1 + lambda alpha mu) (Section 2); Eq. (8) for q >= 0, Eq. (9) for q < 0.
+- Parameters of Tables 3 and 4 (1 x CO2) and Tables 5 and 6 (2 x CO2); SI units (Sv = 1e6 m^3/s); surface fluxes of Table 1 as functions of
+  the hosing H (1 x CO2).
+- Three points of the text are read as follows and recorded: (i) the captions of Tables 3 and 5 say that S_B varies in the three-box model,
+  while Section 2.1 and Eqs. (8, 9) fix S_S and S_B and eliminate S_IP; the equations are followed. (ii) The unit of mu is printed as
+  "deg C^-1 m^-3 s"; 1 + lambda alpha mu is dimensionless only with deg C m^-3 s (T_N = T_0 + mu q, the form of Appendix B); this reading
+  is used. (iii) The hosing coefficients are printed for 1 x CO2 only (Table 1).
+- Equilibria from the exact parametrisation in q (for fixed q the equations are linear in H and in the remaining salinity); a fold is an
+  extremum of H along a branch; the Hopf point is a zero of the trace of the 2 x 2 Jacobian on the q > 0 branch with positive
+  determinant; the homoclinic point from the unstable periodic orbit in backward time.
+
+PRIMARY TEST (1 x CO2, three-box values of Table 2, Maple column)
+  H_lsn = -0.05445, H_Hopf = 0.2133, H_usn = 0.2138.
+  PASS if each computed value lies within 2e-4 of its target (twice the last printed digit of H_Hopf and H_usn) and the Hopf point lies on
+  the q > 0 branch below the upper fold (H_Hopf < H_usn). Otherwise FAIL.
+  On FAIL: the result is reported with its diagnosis (the three readings above are checked first); the model is not tuned; M2 counts as
+  not reproduced and the author decides how to proceed.
+
+SECONDARY CHECKS (descriptive; no verdict)
+  S1 H_hom (1 x CO2) against 0.2128 (xppaut value of Table 2), from the existence of the unstable periodic orbit in backward time.
+  S2 Subcritical Hopf (1 x CO2): an unstable periodic orbit exists for H slightly below H_Hopf.
+  S3 Bogdanov-Takens point (1 x CO2, gamma varied) against (H, gamma) = (0.2268, 0.1559) (Figure 5).
+  S4 2 x CO2 with the pattern of Table 1 applied to the baseline fluxes of Table 5 (an assumption, the paper does not print it): H_lsn,
+     H_Hopf, H_usn, H_hom against -0.3792, 0.3888, 0.4225 (Maple) and 0.3555. Agreement would support the assumption; disagreement leaves
+     the 2 x CO2 set unreproduced.
+  S5 Reported without a target: q at H = 0 on the on branch and at the salinities of Table 3.

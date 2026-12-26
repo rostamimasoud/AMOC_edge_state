@@ -1,0 +1,94 @@
+DECISION RULE FOR THE CONTROL WITHOUT FEEDBACK (F1 = 0), 27 NOV 2026
+Written and committed before any run of the model with F1 = 0. Follows the closed test (results/
+decision_rule_closed_mechanism_2026-11-27.txt, verdict in closed_mechanism_result_2026-11-27.txt).
+
+Question. Near the fold the escape rate of the edge state exceeds the recovery rate of the on state (kappa-hat / r_mid
+1.52 to 1.56 at 0.920 to 0.926 with F1 = 0.1; 1.37 to 1.42 with the upper end of the recovery range). Does this asymmetry
+need the feedback of the ocean on the atmosphere? With F1 = 0 the atmosphere does not depend on the ocean: it acts on the
+ocean as forcing and noise that are the same for every oceanic state, and the averaged ocean then has equal rates at the
+saddle and the on state (Eq. u of the manuscript).
+
+Model and pipeline. The coupled model and integrator of the study with F1 = 0 and nothing else changed. The three scripts
+of the F1 = 0.1 results get an optional F1 argument with default 0.1: edge tracking scripts/edge_tracking_m1.jl (2000
+iterations, as for the stored tracks), escape rates legacy_reproduction/escape_rate_driver2.jl (same spin-up rows,
+stride, block length 3.0, box full1, fit window, bootstrap and thirds as in kappa_modern.sh), recovery
+legacy_reproduction/lyapunov_on_attractor.jl (same members and lengths). The track is valid as in kappa_modern.sh
+(success reported, track length at least 40 time units).
+
+Reproduction before any F1 = 0 run. With the new argument set to 0.1 at sigma0 = 0.900: (a) the escape-rate driver on the
+stored track edge_s0900_n2000 reproduces RESULT box=full1 kappa=0.6864; (b) the Lyapunov script reproduces the stored
+spectrum of lyapunov_on_s0900.txt (member means of lambda_2 and lambda_3 within 1e-3, or exactly if the script is
+deterministic); (c) the edge-tracking script reproduces the first 1000 rows of the stored track within 1e-10. If any
+check fails, no F1 = 0 run starts and the cause is reported.
+
+Forcing values, matched by distance to the fold. Without feedback the on state recovers at about u0 of the averaged
+ocean: 0.708 at 0.900, 0.347 at 0.920, 0.252 at 0.923 (with feedback the measured r_mid is 0.700 at 0.900, 0.353 at
+0.920, 0.261 at 0.926). F1 = 0 runs at sigma0 = 0.900 (pipeline control, away from the fold), 0.920 and 0.923.
+Viability (a pre-check, not judged): at each value a free run of 50 time units from the on attractor must keep Psi > 0
+and stay within 0.05 of its mean; the edge track must be valid. If 0.923 fails it, 0.922 replaces it; if 0.920 fails
+it, 0.918 replaces it. If a replacement fails too, that value is reported as not viable.
+
+Quantities, same conventions as with F1 = 0.1. kappa-hat and its interval: the union of the block-bootstrap interval and
+the range of the thirds (rule R5). Recovery: r_lo = |mean lambda_3|, r_hi = |mean (lambda_2 + lambda_3)|, r_mid their
+midpoint, intervals by the block bootstrap of the members used in review_controls_verdict.py. Ratio R = kappa-hat / r_mid
+(primary) and R_up = kappa-hat / r_hi (secondary), with the interval [kappa_lo / r_mid_hi, kappa_hi / r_mid_lo], where
+r_mid_lo and r_mid_hi are the 2.5 and 97.5 percent points of the bootstrap of r_mid (likewise for R_up).
+
+Classes of each ratio: INSIDE if its interval lies within [0.8, 1.25]; ABOVE if its interval lies above 1.25; BELOW if
+below 0.8; otherwise STRADDLING. The same classes are computed with the stored F1 = 0.1 results at 0.900, 0.920, 0.923
+and 0.926.
+
+Verdict (primary ratio R).
+- Control: R at 0.900 with F1 = 0 must be INSIDE. If not, the pipeline is suspect and the verdict below is reported as
+  not usable.
+- The asymmetry NEEDS THE FEEDBACK if R with F1 = 0 is INSIDE at both values near the fold (0.920 and 0.923, or their
+  replacements) while R with F1 = 0.1 is ABOVE at 0.920 to 0.926.
+- The asymmetry DOES NOT NEED THE FEEDBACK if R with F1 = 0 is ABOVE at both values near the fold.
+- Otherwise INCONCLUSIVE, with the classes named.
+R_up is reported under the same classes as a secondary result.
+
+Descriptive, no pass or fail: kappa-hat and r_mid with F1 = 0 against u0 of the averaged ocean at the means of the
+uncoupled atmosphere (check D0 of the closed test: <x> 1.0151 at F = F0); the positions of the on state and the edge
+track against the on state and the saddle of the averaged ocean; the selected edge spectrum.
+
+Use. The verdict allows only the statement that the asymmetry near the fold does or does not need the feedback of the
+ocean on the atmosphere. It does not reverse the verdict of the closed test (the positions and rates stay an averaging
+identity there), and any wording of a mechanism stays with the author. It decides the model question of the plan: if the
+asymmetry needs the feedback, an ocean-only model with fixed climatology (Veros) can test only the equal-rates side and the
+asymmetry needs a coupled model; if not, Veros with additive noise suffices for both.
+
+Compute. About 45 min per edge track, 12 min per escape-rate run, 3 min per Lyapunov run (one core each); three values
+in parallel on three cores, about 1 h, after the reproduction checks (about 15 min). Never at the same time as Blender
+renders. Outputs: modern/runs/*_f0_* and modern/analysis/no_feedback_2026-11-27/; verdict script
+scripts/analysis/no_feedback_verdict.py -> results/no_feedback_result_2026-11-27.txt.
+
+AMENDMENT (27 Nov 2026, after the reproduction checks and before the viability check and any F1 = 0 run)
+Check (b) FAILED as written: the member means of lambda_2 and lambda_3 differ by 1.6e-2 from the stored spectrum (tolerance
+1e-3). Cause: lyapunov_on_attractor.jl calls lyapunovspectrum with a number of vectors, so the old DynamicalSystemsBase
+draws random orthonormal initial deviation vectors without a seed; the stored F1 = 0.1 spectra are single draws of the
+same unseeded script. The trajectory, lambda_1 and lambda_5 agree exactly; r_mid moved by 0.008 (one bootstrap sd 0.009).
+(b) stays reported as failed as written. It is replaced, for the gate only, by a stricter check that the random frame
+cannot affect:
+ (b') the header of the spectrum file (mean and std of T and S, min q, members) equals the stored one, lambda_1 and
+      lambda_5 of every member equal the stored ones within 3e-6, and the sum lambda_2 + lambda_3 + lambda_4 of every
+      member equals the stored sum within 3e-6 (rounding of the printed six decimals).
+If (a), (b') and (c) pass, the F1 = 0 runs start; the scripts are not edited (no seed), because the stored F1 = 0.1 runs
+are unseeded too. The verdict criteria are unchanged; R stays primary. R_up (with r_hi = |mean (lambda_2 + lambda_3)|)
+is the ratio that is stable between draws (r_hi moved by 1e-4); a class that differs between R and R_up is reported as such.
+Before the runs: the viability line at 0.900 must show F1 = 0 in effect (mean (T, S) near the averaged on state
+(0.5667, 0.4003), not the F1 = 0.1 values (0.5696, 0.4019)); about a minute into each edge run, its first log line must show
+one attractor with Psi > 0 and one with Psi < 0, otherwise that run is stopped. If a value and its fallback are both not
+viable, that value counts as NOT VIABLE and the verdict is INCONCLUSIVE.
+
+AMENDMENT 2 (27 Nov 2026, after the F1 = 0 edge tracks and before any F1 = 0 escape rate is computed)
+All three F1 = 0 tracks of 2000 bisections are VOID by the validity condition (36.3, 39.5 and 38.9 time units, less than
+40): without feedback a bisection covers less time (0.018 to 0.020 against about 0.0225 time units with feedback). The
+verdict as written is INCONCLUSIVE (results/no_feedback_result_as_written_2026-11-27.txt; it read no F1 = 0 spectrum).
+The F1 = 0.1 classes recorded there are ABOVE at 0.920, 0.923 and 0.926 for R and STRADDLING for R_up, so every verdict
+of the rule stays reachable.
+Extension: the F1 = 0 tracks are repeated with 2600 bisections at all three values (about 47 time units at the slowest
+rate). Validity stays at 40 time units or more; a track that is still short makes the verdict INCONCLUSIVE, with no
+second extension. No escape rate is computed from the void tracks; they stay on disk (n2000 names), the new tracks get
+n2600 names. The on-attractor spectra of the first batch are used as they are (not viewed, not repeated: the script is
+unseeded and the spectrum does not depend on the track). Check: edge tracking is deterministic, so the first rows of each
+new track (as many as the void track has) must equal the void track. All other parts of the rule are unchanged.

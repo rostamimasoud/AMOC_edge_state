@@ -1,0 +1,106 @@
+DECISION RULE FOR THE CLOSED TEST OF THE MECHANISM IN THE BOX MODEL (27 NOV 2026)
+Step 1 of the plan for one stronger paper. Written and committed before any value judged here is computed or viewed.
+
+Question. Each coupled state sits at the fixed point of the averaged ocean at its own mean surface forcing; this is an
+averaging identity. Does the atmosphere alone, held at the temperature difference T of a state, produce that mean
+forcing, and does the averaged ocean closed with this forcing place the on state and the edge state and set their rates?
+
+References (computed and viewed before this rule; they are not judged here). Coupled on state (on_T, on_S, on_x, on_D)
+and free edge trajectories (free_edge_T, free_edge_S, free_edge_x, free_edge_D) in
+modern/analysis/review_controls_2026-11-27/summary_<tag>.txt; kappa-hat from modern/runs/kappa_s<tag>_n2000/kappa2.log
+(line RESULT box=full1, value kappa); recovery range from modern/runs/lyapunov_on_s<tag>.txt, from |mean lambda_3| to
+|mean (lambda_2 + lambda_3)| over the members, midpoint r_mid. Forcing values 0.800, 0.830, 0.850, 0.870, 0.890, 0.900,
+0.910, 0.920, 0.923, 0.926.
+
+Integrator. As in the controls of 27 Nov: fixed-step Dormand-Prince DP5, dt = 7.5e-6, atmospheric variables divided by
+5000, in-place right-hand side; every time mean is taken from the integrator states at every 10th step (never from the
+output of trajectory(), which returns y and z with a reduced amplitude).
+
+A  Uncoupled atmosphere at fixed T
+A1 Equations: those of the scaled model with the ocean held fixed (dT/dt = dS/dt = 0), so that the atmosphere sees
+   F = F0 + F1*T with F0 = 8, F1 = 0.1 and G1 = 0 (checked in the script). The atmospheric part of the right-hand side
+   performs the same operations as in the coupled model.
+A2 T grid: 0.46, 0.47, ..., 0.80 (35 values; the coupled on states lie at 0.525 to 0.596, the edge states at 0.644 to
+   0.723), plus T = 0 (F = F0) for check D0. T = 0 does not enter any fit.
+A3 Two independent runs per T, started from the atmospheric parts of the two attractor states a1 and a2 stored in
+   modern/runs/edge_s0900_n2000.jld2. Spin-up 2 time units (about 6,700 atmospheric time units), discarded; then
+   500 time units per run, 1,000 per T in all (about 3.3 million atmospheric time units).
+A4 Means of x = 5000 u1 and Delta = 5000^2 (u2^2 + u3^2). Standard error from 20 batch means of 50 time units (10 per
+   run). If the two run means at one T differ by more than 4 combined standard errors, the T is flagged (possibly
+   coexisting atmospheric attractors) and reported; it stays in the fit.
+   Acceptance of every run (uncoupled and coupled): the mean balance of the x equation, <Delta> = a (F0 + F1 <T> - <x>)
+   with a = 0.25, must hold within 1e-4 (the output bias of trajectory() violates it by about 0.012). If any run fails,
+   no verdict is computed and the cause is reported first.
+A5 Forcing of the uncoupled atmosphere by Eq. (16) of the manuscript with the model constants (theta0 = 1,
+   theta1 = 0.01/0.513, sigma1 = 0.01/1.071, xbar = 1.0147, Deltabar = 1.7463, eps_f = 3e-4):
+     theta_u(T) = theta0 + theta1 (<x>_T - xbar) / sqrt(eps_f),
+     sigma_u(T) = sigma0 + ds_u(T),  ds_u(T) = sigma1 (<Delta>_T - Deltabar) / sqrt(eps_f).
+   By the balance of A4, <Delta>_T = a (F0 + F1 T - <x>)_T, so the test has one free function, <x>(T); ds_u follows from
+   it: ds_u(T) = sigma1 (a (F0 + F1 T - <x>_T) - Deltabar) / sqrt(eps_f). The measured <Delta> serves only as the check.
+A6 Smooth form (primary): weighted least-squares quadratic of <x> in T over the 35 grid values (weights 1/se^2);
+   theta_u, ds_u and their derivatives d theta_u/dT and d sigma_u/dT follow from it. The reduced chi-square is reported,
+   and every grid value whose residual exceeds 4 standard errors is listed.
+   Fit adequacy, fixed now: if the reduced chi-square of the quadratic exceeds 2, the primary form becomes a local
+   weighted linear fit at each T, with weights max(0, 1 - |T_i - T|/0.035)/se_i^2 over the grid values T_i (three on
+   each side), whose value and slope give theta_u, ds_u and the derivatives; the quadratic is then reported as the
+   sensitivity check. Linear and cubic fits are sensitivity checks in either case (D5).
+
+B  Self-consistent averaged ocean (the closed prediction)
+B1 dT/dt = -(T - theta_u(T))/eps_a - T - mu |S - T| T,   dS/dt = sigma_u(T) - S - mu |S - T| S,   eps_a = 0.34, mu = 7.5.
+B2 Fixed points with Psi = T - S > 0: for each Psi, T solves T A(Psi) = theta_u(T)/eps_a (fixed-point iteration) and
+   S = sigma_u(T)/B(Psi); the fixed points are the roots of T - S - Psi, found by a scan of Psi in (0, 1.5) at steps of
+   1e-5 and bisection. The saddle is the root with the smaller Psi, the on state the one with the larger Psi. A state is
+   not evaluable at a forcing value if the closed ocean has fewer than two roots with Psi > 0 there, or if the T of that
+   root lies outside [0.46, 0.80]; a criterion that needs a state that is not evaluable fails at that value.
+B3 Jacobian, primary (named in advance): the Jacobian of Eq. (jacTS) plus the response of the forcing to T,
+     J = J(T, S) + [[ (d theta_u/dT)/eps_a, 0 ], [ d sigma_u/dT, 0 ]],
+   because the atmosphere follows T on its own timescale. Secondary: the frozen forcing, J(T, S) alone at the
+   predicted positions. Both are reported.
+B4 Predicted recovery rate: minus the larger real part of the eigenvalues at the on state. Predicted escape rate: the
+   positive eigenvalue at the saddle.
+
+C  Baseline. The fixed points of the averaged ocean at the uncoupled mean, theta = theta0 and sigma = sigma0 (the
+   averaged ocean of the manuscript, atmosphere at xbar and Deltabar): its on state and its saddle.
+
+D  Criteria. Distances are Euclidean in (T, S).
+C1 On state: |X_on,pred - X_on,coupled| <= 0.5 |X_on,base - X_on,coupled|, with X_on,coupled = (on_T, on_S).
+C2 Edge state: |X_sa,pred - X_edge,coupled| <= 0.5 |X_sa,base - X_edge,coupled|, X_edge,coupled = (free_edge_T, free_edge_S).
+C3 Recovery: the predicted recovery rate (B3 primary) lies within a factor 1.25 of r_mid.
+C4 Escape: the predicted escape rate (B3 primary) lies within a factor 1.25 of kappa-hat.
+C1 to C4 are judged at the nine values 0.830 to 0.926; at 0.800 only C1 and C3 (the edge state is not evaluable there).
+Resolution of C1. The thresholds 0.5 |X_on,base - X_on,coupled| are as small as about 0.001 away from the fold, while
+on_T and on_S are means over 50 time units. The verdict stands as written; a failure of C1 at a value where
+0.5 |X_on,base - X_on,coupled| < 2 se_50 (se_50 from D3) is labelled "below the resolution of the reference".
+Verdict. The closed mechanism HOLDS if C1 to C4 hold at every value named; otherwise it FAILS, and the verdict names each
+failing criterion and value. Use in the paper:
+  - If C1 and C2 hold at every value, the text may state that the feedback F1*T of the oceanic temperature difference on
+    the atmosphere shifts the mean forcing and so places the states. The stronger phrase that the atmosphere, responding
+    to the temperature difference of each state, places the states (forcing that differs between the states) is allowed
+    only if, in addition, at each of the nine values 0.830 to 0.926 the common-forcing closure of D6 fails C2 or places
+    its saddle at least twice as far from the coupled edge state as the closed prediction does.
+  - If C3 and C4 hold at every value, the same statements may be made for the rates.
+  - A part whose criteria fail stays an averaging identity in the text.
+If the mechanism fails, the next step is the Veros route of the plan (step 4); if it holds, the predictions of step 2.
+
+E  Descriptive, no pass or fail
+D0 Uncoupled means at T = 0 against xbar and Deltabar.
+D1 The forcing itself, i.e. the one free function: <x>(T) of the primary fit at the coupled T of each state against
+   on_x and free_edge_x, with the resulting theta_u and sigma_u against the coupled theta_eff and sigma_eff (Eq. 16), and
+   the standard errors; the balance residual of on_D and free_edge_D.
+D2 Rates with the frozen Jacobian (B3 secondary) under C3 and C4; the predicted ratio of escape to recovery (both
+   variants) against kappa-hat / r_mid.
+D3 Noise of the references: one independent coupled run per forcing value from the on attractor state of the edge file
+   (spin-up 10 time units, then 500 time units), giving the mean on position and atmospheric means with 10 batch means
+   of 50 time units; the standard error of a 50-unit mean of the position (the length behind on_T, on_S) is
+   se_50 = sqrt(var(T batch means) + var(S batch means)). C1 is also evaluated against this long reference, as a
+   sensitivity only.
+D4 Uncertainty of the prediction: parametric bootstrap over the grid means of <x> (1,000 replicates drawn with their
+   standard errors; <Delta> follows from the balance, so the two are drawn jointly), refit, recomputed fixed points and
+   rates; 95 percent intervals and the share of replicates in which each criterion holds.
+D5 Linear and cubic fits in place of the quadratic: the verdicts of C1 to C4 under each.
+D6 Common-forcing closure (share of the state dependence): the averaged ocean with theta and sigma fixed at theta_u and
+   sigma_u of the predicted on state, the same for both states (no difference in forcing between the states); its
+   saddle against the coupled edge state under C2, and its distance next to that of the closed prediction.
+
+Outputs. Batch: scripts/closed_mechanism.jl (Julia, 4 threads) writes modern/analysis/closed_mechanism_2026-11-27/;
+verdict: scripts/analysis/closed_mechanism_verdict.py writes results/closed_mechanism_result_2026-11-27.txt.

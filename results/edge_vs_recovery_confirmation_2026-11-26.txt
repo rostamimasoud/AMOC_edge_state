@@ -1,0 +1,49 @@
+CONFIRMATION RULE: EDGE-STATE ESCAPE RATE AGAINST ON-STATE RECOVERY RATE AT FRESH FORCING VALUES (MODEL M1)
+Written 26 Nov 2026, before any of the runs below; committed with its hash before the first run. The comparison at sigma0 = 0.80, 0.85, 0.90,
+0.92, 0.926 was seen on 26 Nov (notes/edge_vs_recovery_2026-11-26.txt); it sets the expected values here and enters no verdict.
+
+1. RUNS (protocols of the reproduction, unchanged)
+   Fresh forcing values: sigma0 = 0.830, 0.870, 0.890, 0.910, 0.923; eps_f = 3e-4.
+   kappa-hat: edge tracking with 2000 bisections (scripts/edge_tracking_m1.jl), escape-rate fit of the foundation protocol at box scale 1 with the
+   block bootstrap (legacy driver 2: start points every 0.075 time units after 2.25, blocks of 3 time units). A track shorter than 40 time units
+   or without success is void and reported.
+   Recovery range: [|lambda_3|, |lambda_2 + lambda_3|] of the on attractor from 100 members (legacy_reproduction/lyapunov_on_attractor.jl).
+   Ratio range R = [kappa-hat / |lambda_2 + lambda_3|, kappa-hat / |lambda_3|].
+
+2. EXPECTED VALUES (linear interpolation in sigma0 of the seen values)
+   sigma0   kappa-hat   |lambda_3|   |lambda_2 + lambda_3|   R
+   0.830    1.486       1.243        1.275                   [1.17, 1.20]
+   0.870    1.072       0.935        0.975                   [1.10, 1.15]
+   0.890    0.815       0.762        0.808                   [1.01, 1.07]
+   0.910    0.611       0.502        0.551                   [1.11, 1.22]
+   0.923    0.472       0.277        0.338                   [1.40, 1.71]
+
+3. RULES
+   C1 (sigma0 = 0.830, 0.870, 0.890): HOLDS if R lies inside [0.80, 1.25] at all three values. Only then may the text say that the escape rate
+      of the edge state and the recovery rate of the on state agree within a factor of 1.25 for sigma0 from 0.83 to 0.90; otherwise the ratios
+      are reported as measured, without that statement.
+   C2 (sigma0 = 0.923): HOLDS if the lower end of R exceeds 1.25. Only then may the text say that the two rates part near the fold.
+      The value at 0.910 is reported without a rule.
+   E1 (sigma0 = 0.920 and 0.926; computed for all ten values and reported): time means of x and Delta on the on attractor (100 time units after
+      20 of spin-up) and along the edge track (after the spin-up of 2.25 time units) give the mean surface terms
+      theta_eff = theta0 + theta1 (<x> - xbar) / sqrt(eps_f), sigma_eff = sigma0 + sigma1 (<Delta> - Deltabar) / sqrt(eps_f).
+      The averaged ocean is solved at the on-attractor values (on state) and at the edge-track values (saddle).
+      (a) The slowest on-state eigenvalue lies inside [0.8 |lambda_3|, 1.2 |lambda_2 + lambda_3|] of the coupled on state;
+      (b) the distance between that on state and that saddle lies within 20 percent of the coupled distance between the mean of the on attractor
+          and the mean of the edge track.
+      E1 HOLDS if (a) and (b) hold at both 0.920 and 0.926. Only then may the text say that the shift of the mean surface forcing explains the
+      behaviour near the fold; otherwise the departure is reported as measured and unexplained. The unstable eigenvalue of the saddle at the
+      edge-track values is reported next to kappa-hat without a rule.
+   No stochastic reduction of the ocean is used.
+
+ADDENDUM 26 NOV 2026, 11:18 LOCAL (before any result of the fresh runs exists; the text above is unchanged)
+After the rule was committed, a check on the five seen values (code/scripts/analysis/saddle_spectrum_check.py; descriptive, not blind) found
+that the measured rates lie close to the eigenvalues of the ocean Jacobian of Eqs. (T, S) evaluated at the positions of the coupled states:
+kappa-hat against the mean largest eigenvalue along the edge track 1.720/1.636, 1.330/1.317, 0.686/0.841, 0.536/0.531, 0.407/0.423 (ratios
+1.05, 1.01, 0.82, 1.01, 0.96); the recovery range against the slowest eigenvalue at the mean (T, S) of the on attractor 1.445-1.473/1.493,
+1.108-1.143/1.158, 0.675-0.724/0.705, 0.328-0.378/0.404, 0.225-0.297/0.297. This becomes a prediction for the fresh values:
+   E2 (all five fresh sigma0): (a) kappa-hat divided by the mean largest eigenvalue of the ocean Jacobian along the edge track (after the
+      spin-up) lies in [0.80, 1.25]; (b) the slowest eigenvalue of the ocean Jacobian at the mean (T, S) of the on attractor, divided by the
+      midpoint of the recovery range, lies in [0.80, 1.25]. E2 HOLDS if (a) and (b) hold at all five values. Only then may the text state that
+      the two rates follow the averaged ocean at the positions of the coupled states; otherwise the agreement is reported for the seen values
+      as descriptive.

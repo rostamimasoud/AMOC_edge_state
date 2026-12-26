@@ -1,0 +1,29 @@
+CONTROL WITHOUT FEEDBACK (F1 = 0): VERDICT (rule committed in 28bed3a before any F1 = 0 run)
+
+Viability pre-check (not judged):
+  viability F1=0.00 sigma0=0.900 mean_T=0.56767 mean_S=0.40364 min_psi=0.14674 max_dist=0.01754 viable=true
+  viability F1=0.00 sigma0=0.918 mean_T=0.58723 mean_S=0.44618 min_psi=0.12214 max_dist=0.02369 viable=true
+  viability F1=0.00 sigma0=0.920 mean_T=0.59099 mean_S=0.45416 min_psi=0.11727 max_dist=0.02593 viable=true
+  viability F1=0.00 sigma0=0.922 mean_T=0.59605 mean_S=0.46484 min_psi=0.11107 max_dist=0.02923 viable=true
+  viability F1=0.00 sigma0=0.923 mean_T=0.59994 mean_S=0.47299 min_psi=0.10619 max_dist=0.03267 viable=true
+Values near the fold used: 0920 and 0923
+
+F1    sigma0 | kappa-hat [interval] | r_mid [interval] r_hi | R = kappa/r_mid [interval] class | R_up = kappa/r_hi [interval] class
+0.1   0900 | 0.686 [0.646, 0.736] | 0.700 [0.682, 0.718] 0.724 | 0.98 [0.90, 1.08] INSIDE | 0.95 [0.86, 1.05] INSIDE
+0.1   0920 | 0.536 [0.495, 0.568] | 0.353 [0.329, 0.373] 0.378 | 1.52 [1.33, 1.73] ABOVE | 1.42 [1.24, 1.63] STRADDLING
+0.1   0923 | 0.483 [0.458, 0.541] | 0.315 [0.292, 0.339] 0.351 | 1.54 [1.35, 1.85] ABOVE | 1.38 [1.21, 1.66] STRADDLING
+0.1   0926 | 0.407 [0.370, 0.443] | 0.261 [0.240, 0.278] 0.297 | 1.56 [1.33, 1.85] ABOVE | 1.37 [1.18, 1.61] STRADDLING
+0.0   0900 | edge track void or missing
+0.0   0920 | edge track void or missing
+0.0   0923 | edge track void or missing
+
+Control at 0.900 with F1 = 0: VOID -> NOT USABLE: the verdict below is reported as not usable
+VERDICT (primary, R): INCONCLUSIVE (F1 = 0 near the fold: VOID, VOID; F1 = 0.1 at 0.920, 0.923, 0.926: ABOVE, ABOVE, ABOVE)
+Classes that differ between R and R_up: 0920 F1=0.1 ABOVE/STRADDLING, 0923 F1=0.1 ABOVE/STRADDLING, 0926 F1=0.1 ABOVE/STRADDLING
+Secondary (R_up) classes, F1 = 0 near the fold: VOID, VOID; F1 = 0.1 at 0.920, 0.923, 0.926: STRADDLING, STRADDLING, STRADDLING
+
+Descriptive, F1 = 0: kappa-hat and r_mid against u0 of the averaged ocean at the means of the uncoupled atmosphere (<x> = 1.0151 at F = F0); positions of the on state and of the edge track (t >= 2.25) against the averaged ocean
+  0900: not available
+  0920: not available
+  0923: not available
+Not computed: the selected edge spectrum (descriptive item of the rule), left out to keep the batch at about one hour.

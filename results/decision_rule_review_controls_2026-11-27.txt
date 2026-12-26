@@ -1,0 +1,49 @@
+DECISION RULES FOR THE CONTROLS ASKED FOR BY THE REVIEW OF 27 NOV 2026
+Written and committed before any value judged here is computed or viewed.
+
+Common settings. Coupled model and integrator of the study (fixed-step Dormand-Prince, dt = 7.5e-6, atmospheric
+variables divided by 5000). All time means are taken from the integrator states at every 10th step (no output
+interpolation), because the output of trajectory() returns y and z with a reduced amplitude (mean of Delta 0.8
+percent low at sigma0 = 0.9 against a direct solve and a Vern9 reference; checked 27 Nov 2026). Forcing values:
+0.800, 0.830, 0.850, 0.870, 0.890, 0.900, 0.910, 0.920, 0.923, 0.926. Edge tracks: modern/runs/edge_s*_n2000.jld2;
+attractor means a1, a2 from the same files.
+
+R1 Position of the edge state without bisection.
+  At each forcing value, 200 start states evenly spaced along the edge track after its spin-up (t >= 2.25) are
+  integrated freely for 0.6 time units. Samples at 0.3 <= t <= 0.6 count until the trajectory first comes within
+  0.05 (in T and S) of the mean of either attractor. The bisection-free position is the mean (T, S) of the counted
+  samples; at least 30 trajectories must contribute.
+  R1 holds if at all ten forcing values the bisection-free position differs from the mean of the edge track by
+  less than 0.005 in T and in S (a third of the smallest reported shift of the edge state from the averaged saddle,
+  0.017). If R1 fails, the text gives the bisection-free positions and the local eigenvalues at them.
+
+R2 Each state's own mean atmosphere (exploratory; rule E1 of 26 Nov failed as written).
+  Means of x and Delta: on attractor from 50 time units after 10 of spin-up; edge state from the samples counted in
+  R1. Effective forcing by Eq. (16) of the manuscript. The averaged ocean is solved at the effective forcing of each
+  state: its on state for the on attractor, its saddle for the edge state.
+  R2a holds if at all ten values the coupled position lies at most half as far from the fixed point of the shifted
+  ocean as from the fixed point of the unshifted averaged ocean, for both states.
+  R2b holds if at all ten values the slowest eigenvalue at the shifted on state lies within a factor 1.25 of the
+  midpoint of the recovery range, and the unstable eigenvalue at the shifted saddle within a factor 1.25 of kappa-hat.
+  A statement that the shifted forcing places the states (R2a) or sets the rates (R2b) enters the text only if the
+  rule holds; the outcome is reported either way and labelled as an analysis made after the review.
+
+R3 Direct recovery of the on state.
+  (a) Kick: 200 on-attractor states spaced 0.25 time units apart after 10 of spin-up; each is copied, the copy is
+  displaced by 0.01 along the unit vector in (T, S) from the on-attractor mean toward the saddle of the averaged
+  ocean at the same forcing, and both are integrated for 4 time units. The ensemble mean of the difference,
+  projected on the kick direction, gives d(t); the rate is the least-squares slope of -ln d over the times where
+  d lies between 0.7 and 0.2 of d(0.05).
+  (b) Autocorrelation: Psi = T - S on a run of 60 time units after 10 of spin-up, sampled every 0.0075; the rate is
+  the least-squares slope of -ln ACF over the lags where the ACF lies between 0.8 and 0.2.
+  R3 holds if both rates lie within a factor 1.25 of the midpoint of the recovery range at all ten values. If R3
+  fails at some values, the text gives the direct rates and names the values where they differ.
+
+R4 Edge-state spectrum without selection by lifetime (sigma0 = 0.9; descriptive).
+  Finite-time Lyapunov spectrum over 0.1 <= t <= 0.6 of free trajectories from 200 track states, averaged over the
+  trajectories that stay farther than 0.05 from both attractor means until t = 0.6. Reported next to the selected
+  spectrum of Extended Data Table 1 and kappa-hat; no pass or fail.
+
+R5 Spread of the escape rate between parts of one track (descriptive).
+  The escape rates of the three thirds of each track (stored escape curves) are reported; the uncertainty of
+  kappa-hat stated in the text becomes the union of the block-bootstrap interval and the range of the thirds.

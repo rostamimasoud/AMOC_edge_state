@@ -1,0 +1,61 @@
+RESULT OF THE PASS TEST OF THE REBUILT BOX MODEL M2, 26 NOV 2026
+Pass test: results/m2_reproduction_pass_test_2026-11-26.txt (commit f243862, 10:31 local, before the first run). Model: src/box_model_m2.jl;
+run: scripts/m2_reproduction.jl, 10:33 to 10:36 local, one core. Run 1 stopped on a coding error before any value was computed (two local
+functions of the same name in the two branches of equilibrium_from_q); run 2 gave the primary values below and stopped in S1 on a scoping
+error of the script; run 3 (output below) repeated the primary values unchanged and completed the secondary checks. No model value was changed
+between the runs.
+
+M2 reproduction run, 2026-11-26 10:34 local; pass test commit f243862
+
+PRIMARY TEST (1 x CO2)
+  branch points (1 x CO2):
+    fold on qpos q =   6.7577 Sv  H = +0.204376  (S_N, S_T) = (0.034468, 0.035645)  eigenvalues per year -3.566e-16+0i, 0.001625+0i
+    hopf on qpos q =   7.2765 Sv  H = +0.203499  (S_N, S_T) = (0.034495, 0.035624)  eigenvalues per year -3.173e-17-0.003132i, -3.173e-17+0.003132i
+    fold on qneg q =  -2.7727 Sv  H = -0.049271  (S_N, S_T) = (0.033956, 0.036081)  eigenvalues per year -0.02396+0i, -8.143e-19+0i
+  H_lsn  -0.04927  target -0.05445  difference +0.00518
+  H_Hopf +0.20350  target +0.21330  difference -0.00980
+  H_usn  +0.20438  target +0.21380  difference -0.00942
+  Hopf below the upper fold on the q > 0 branch: true
+  VERDICT OF THE PRIMARY TEST: FAIL
+
+SECONDARY CHECKS (descriptive)
+  S2 unstable periodic orbit at H = H_Hopf - 2e-5 = 0.20348: true
+     orbit at H = 0.190: false
+  S1 H_hom 0.20035 (bracket [0.200355, 0.200355]) against 0.2128
+  S3 no sign change of the trace at the upper fold between gamma 0.10 (6.21e-12) and 0.39 (5.16e-11)
+  branch points (2 x CO2, pattern of Table 1 assumed):
+    fold on qpos q =   5.3488 Sv  H = +0.422628  (S_N, S_T) = (0.034409, 0.037073)  eigenvalues per year 6.351e-17+0i, 0.008401+0i
+    hopf on qpos q =   7.5450 Sv  H = +0.389039  (S_N, S_T) = (0.034654, 0.036673)  eigenvalues per year -1.313e-17-0.006153i, -1.313e-17+0.006153i
+    fold on qneg q =  -3.5530 Sv  H = -0.379009  (S_N, S_T) = (0.033416, 0.039819)  eigenvalues per year -0.01733+0i, -3.257e-17+0i
+  S4 2 x CO2: H_lsn -0.37901 (target -0.3792), H_Hopf +0.38904 (0.3888), H_usn +0.42263 (0.4225)
+     2 x CO2 H_hom 0.34145 (target 0.3555)
+  S5 1 x CO2, H = 0: on state q = 15.126 Sv at (S_N, S_T) = (0.034917, 0.035570); q at the salinities of Table 3: 15.030 Sv
+
+READING
+- PRIMARY TEST: FAIL. The rebuilt 1 x CO2 three-box model has the bifurcation structure of the paper (lower fold on the q < 0 branch; on the
+  q > 0 branch a Hopf point 0.0009 below the upper fold, subcritical by S2), but its locations differ from Table 2 by +0.0052 (H_lsn), -0.0098
+  (H_Hopf) and -0.0094 (H_usn), against a tolerance of 2e-4. As fixed in advance, nothing was tuned; M2 counts as not reproduced.
+- Diagnosis, three readings first: with the same code and the same three readings, the 2 x CO2 set (Tables 5 and 6, with the hosing pattern of
+  Table 1 applied to its baseline fluxes) reproduces the Maple values of Table 2 within 1.3e-4 to 2.4e-4 (S4). The equations as implemented,
+  the elimination of S_IP, the reading of mu and the hosing pattern therefore agree with the computation of the paper for 2 x CO2; the 1 x CO2
+  gap lies in a 1 x CO2 input as printed in the arXiv text (Tables 1, 3 or 4) or in a 1 x CO2 value that the paper does not print. Tables 3
+  and 5 list identical salinities for the two climates, while volumes, fluxes and parameters differ; this is a candidate, not tested.
+- S1 and S3 follow the shift of the 1 x CO2 set (homoclinic point 0.2004, Bogdanov-Takens point outside gamma 0.10 to 0.39). The homoclinic
+  estimates of S1 and S4 come from a reversed-time horizon of 6000 years (3 to 6 periods of the orbit near the homoclinic point), which biases
+  them toward lower H; the S4 value 0.3415 against 0.3555 is read with this limit.
+- S5: the on state at H = 0 has q = 15.1 Sv (15.0 Sv at the salinities of Table 3).
+- What would settle the 1 x CO2 gap: the journal version of the paper (not compared) and the parameter tables of Wood et al. (the source of
+  the FAMOUS calibration); both need a download, which waits for the author. Until then the 2 x CO2 set is the only parameter set of M2 that
+  agrees with the paper, and it rests on the assumed hosing pattern.
+
+ADDENDUM 26 NOV 2026, 10:45 (the text above is unchanged; two facts for the diagnosis, from the tables and the output above)
+- The baseline fluxes of Table 3 (1 x CO2) sum to +0.001 Sv (0.384 - 0.723 + 1.078 - 0.738), while those of Table 5 sum to zero and Table 1
+  states a zero total; F_S and F_IP do not enter M2, but the imbalance shows that the printed 1 x CO2 fluxes carry rounding or a misprint at the
+  last digit. A change of 0.001 Sv in F_N alone equals the change of F_N produced by 0.0076 in H (coefficient 0.1311 Sv per unit H; 0.0014 for
+  F_T), so the printed precision of the fluxes can move the bifurcation points by amounts of the size of the gap.
+- The tolerance of 2e-4 was not checked against the rounding of the printed inputs: by the arithmetic above it is finer than the effect of the
+  last printed digit of a flux. For 2 x CO2 the H_Hopf difference (+2.4e-4) also exceeds it, and all three 2 x CO2 differences are positive
+  (+1.9e-4, +2.4e-4, +1.3e-4).
+- Not run (offered for the author's decision): a sensitivity table of the three bifurcation points to one unit in the last printed digit of
+  every input of Tables 1, 3 and 4. It would show whether the 1 x CO2 gap lies within the precision of the printed tables; the verdict FAIL of
+  the pass test stands either way.

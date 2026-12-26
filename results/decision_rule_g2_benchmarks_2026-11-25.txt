@@ -1,0 +1,87 @@
+DECISION RULE G2-A: COVERAGE AND BIAS OF THE ESTIMATORS OF THE UNCERTAINTY EXPONENT ON BENCHMARK B1
+Written 25 Nov 2026 before any map of section 2 was run with the estimators of section 3. Committed with its git hash before
+the verdict runs; the runs use this file as their only specification. Gate G2 of the execution plan (Phase 2): "90% intervals
+cover the exact value in 85 to 95% of simulated replicates and bias stays under 10% of the exact value at the chosen N, or the
+limits are written into the paper."
+
+1. WHAT WAS SEEN BEFORE THIS FILE (design set; it enters no verdict)
+   Design maps: (4,2), (6,4), (10,2), (10,4), (10,6), (10,8), (20,18), (50,48), (100,98), (300,298).
+   (i) First calibration (results/calibration_b1_2026-11-24.txt): plain slope on eps = 2^-3 to 2^-11, bias -10 to -62
+       percent, coverage of the bootstrap interval 0.00 to 0.73.
+   (ii) Diagnosis (scripts/b1_fcurve.jl; f(eps) for eps = 2^-1 to 2^-26, 4e6 pairs per eps; (50,48) and (100,98) with 1e6
+       pairs at depths of 250 and 2000 bits; tables in modern/analysis/b1_bias_2026-11-25/analysis_output.txt of the project
+       folder). Findings:
+       (a) the depth of the digit expansion is not the cause (250 and 2000 bits agree within the sampling error);
+       (b) for eps above about 1/s, f stays near its maximum (about 0.5); for s >= 20 the first window held five to seven such
+           points;
+       (c) below that scale f approaches A eps^alpha from below with a correction B eps, B/A between -1.0 and -0.2 for s <= 10;
+       (d) the local slope over one log-period oscillates around alpha (log-periodic modulation of an exactly self-similar
+           boundary): about +-10 to 20 percent for s = 6 to 10, +-30 percent for s = 20, +-50 percent for s = 50 to 100;
+       (e) the bias of the first window depends on the map and not on alpha alone: -10.3 percent for (6,4), alpha 0.226, and
+           -4.2 percent for (10,6), alpha 0.222. Bias numbers of B1 therefore do not transfer to another system; only the
+           procedure does.
+   (iii) Design runs of the estimators of section 3 (scripts/g2_alpha_design.jl, grid k = 1 .. ceil(log2 s) + 21, 20
+       replicates per design map at 1e5 and 1e4 pairs, every window shift written out; modern/analysis/g2_design_2026-11-25/
+       design_analysis_output.txt of the project folder): for alpha >= 0.035 the window start lies between ceil(log2 s) - 2
+       and ceil(log2 s) + 2; at small alpha f leaves its plateau late (up to ceil(log2 s) + 8 at 1e5 pairs and + 15 at 1e4
+       pairs for (100,98)), so the grid was too short in 1 of 20 replicates at 1e5 and 13 of 20 at 1e4 pairs; the grid of
+       section 3 is therefore extended to ceil(log2 s) + 30. With the fit L and the mean over shifts 0..6 the bias was within
+       -2.5 to +1.3 percent on all design maps (sd 0.5 to 8.5 percent at 1e5 pairs, 1.4 to 37 percent at 1e4); the plain
+       slope P kept -3 to -10 percent; the union interval over shifts 0..6 covered in 19 or 20 of 20 replicates on every
+       design map at 1e5 pairs (conservative), with relative widths 0.14 to 1.96. The bootstrap of the shift mean (mlo, mhi)
+       was added after these runs and was not tried on the design set.
+
+2. MAPS OF THE VERDICT (hold-out set; none was run before this file)
+   80 escape maps EscapeMap(s, N) of src/escape_map.jl, drawn by tools/g2_holdout_maps.py of the project folder: 3 <= s <= 160,
+   2 <= N < s, s - N even, s not a power of 2, not in the design set; 16 maps in each of the alpha bins [0.004, 0.01),
+   [0.01, 0.03), [0.03, 0.1), [0.1, 0.3), [0.3, 0.8), drawn without replacement, log-uniform in s, seed 20261125. List:
+   [0.004,0.01)  52,50 59,57 61,59 63,61 65,63 66,64 78,76 79,77 83,81 93,91 94,92 99,97 102,98 104,102 135,129 150,146
+   [0.01,0.03)   24,22 27,25 36,34 41,37 48,44 53,49 56,52 69,63 71,67 93,85 94,84 106,94 109,97 117,111 127,113 152,134
+   [0.03,0.1)    11,9 19,15 19,17 21,17 28,22 38,34 39,31 46,40 52,40 71,59 72,50 83,67 90,72 102,66 112,84 113,75
+   [0.1,0.3)     7,5 12,6 12,8 13,7 26,14 28,12 30,14 33,17 33,19 37,17 46,16 48,32 52,20 89,45 140,74 154,78
+   [0.3,0.8)     5,3 7,3 13,3 19,5 29,5 33,3 40,12 48,10 57,15 62,10 65,15 79,9 92,12 113,17 121,23 130,30
+   20 replicates per map and number of pairs; replicate r of map (s, N) with NPAIRS pairs uses the seed
+   100000 s + 1000 N + r + 13 NPAIRS (MersenneTwister). Two arms: NPAIRS = 1e5 and 1e4 pairs per eps.
+
+3. ESTIMATORS (src/alpha_estimators.jl, function alpha_estimate; driver scripts/g2_alpha_coverage.jl)
+   Data per replicate: eps = 2^-k, k = 1 .. ceil(log2 s) + 30; at every eps NPAIRS pairs in 200 bands, generic perturbation
+   sizes drawn in [eps, 2 eps) per band (uncertain_indicators_generic, depth 250 bits).
+   Plateau cut: the window starts at the first grid point after the maximum of f-hat from which on every f-hat lies more than
+   three binomial standard errors (at the maximum) below the maximum. Window: W = 9 grid points (8 octaves, 2.4 decades).
+   Shifts: the window moved by 0, 1, ..., S = 6 grid points toward smaller eps.
+   Fits:   P  plain slope of ln f-hat against ln eps;
+           L  ln f-hat against ln(A eps^alpha + B eps), A > 0, B free.
+   Point estimates and 90 percent intervals (percentile bootstrap over bands within every eps, 200 resamples, plateau cut fixed):
+           0      window at shift 0, its bootstrap interval;
+           M      mean of the estimates of shifts 0..6, the bootstrap interval of that mean;
+           U      the point of M, the union of the bootstrap intervals of shifts 0..6.
+   Six combinations: P0, PM, PU, L0, LM, LU.
+
+4. RUN
+   Four single-thread processes on cores 0 to 3 (rule 25), outputs in modern/analysis/g2_b1_2026-11-25/ of the project folder.
+   A replicate without a window (no plateau exit, grid too short) or with an undefined interval counts as not covered and
+   enters the bias with no value (the number of such replicates is reported).
+
+5. VERDICT RULES
+   Per map and combination: coverage = share of the 20 replicates whose interval contains the exact alpha; relative error per
+   replicate e = (alpha-hat - alpha)/alpha; bias = mean of e; also sd of e and median relative width (hi - lo)/alpha.
+   Primary, per combination, arm and alpha bin (16 maps x 20 replicates):
+     pooled coverage C over all replicates of the bin; across-map bias distribution: the 90th percentile of |bias| over the
+     16 maps, b90.
+     PASS          0.85 <= C <= 0.95 and b90 < 0.10
+     CONSERVATIVE  C > 0.95 and b90 < 0.10 (valid, wider than needed; whether it counts as a pass is the author's decision)
+     FAIL          otherwise
+   G2-A is met for a combination and arm if every bin with alpha >= 0.004 is PASS (or CONSERVATIVE after the author's word).
+   Secondary: the per-map table (coverage, bias, sd, width) and the share of maps with coverage >= 0.85.
+   Choice for Phase 3 (pre-specified): among the combinations that meet G2-A at the arm closest to the N of the pilot, the
+   one with the smallest median width; if none meets it, the paper states the limits of the combination with the most PASS
+   bins (ties: most CONSERVATIVE, then smallest width), per bin, from this run. What transfers to the climate models is the
+   procedure (plateau cut, window, fit, shifts, interval); the bias and coverage numbers of B1 do not transfer (finding (e)),
+   and the pilot on M1 checks the size of the shift spread there.
+
+6. LIMITS KNOWN IN ADVANCE
+   B1 has an exactly self-similar boundary, so the log-periodic modulation is at its strongest; the boundaries of the climate
+   models are not self-similar. The systematic part of the error is the same in every replicate of a map; coverage is
+   therefore pooled over many maps, and the per-map coverage measures whether the interval contains that systematic part.
+   For large s the depth of 250 bits leaves a share (N/s)^P of points without a hole digit (up to about 0.4 for s near 150),
+   which get a random final state; the diagnosis (finding (a)) showed no effect at s = 50 and 100.

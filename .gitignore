@@ -1,0 +1,7 @@
+# data and large outputs stay outside the repository
+data/
+*.jld2
+*.nc
+*.log
+.ipynb_checkpoints/
+__pycache__/

@@ -1,0 +1,361 @@
+DECISION RULE FOR STEP 2: TWO-SIDED PREDICTIONS FOR A REAL OCEAN MODEL (30 NOV 2026)
+
+Status. Written and committed before any rate, lifetime or eigenvalue of Veros, PlaSim-LSG or the cited
+edge-state studies was read: no paper, abstract or web page about them was opened for this draft. It replaces the four
+items of step 2 in notes/plan_stronger_paper_2026-11-27.txt and builds on the closed test
+(decision_rule_closed_mechanism_2026-11-27.txt, closed_mechanism_result_2026-11-27.txt) and on the control without
+feedback (decision_rule_no_feedback_2026-11-27.txt, no_feedback_result_2026-11-27.txt). The separation item of the plan
+is withdrawn as written and replaced by S4 and S5.
+
+0. WHAT THIS RULE FIXES AND WHAT THE ANNEX OF STEP 4 FIXES
+
+This rule fixes the quantities, estimators, conventions, interval rules, classes and readings. The model, the state pair,
+the forcing grid, the noise amplitude, the coordinates and widths of the escape box, and all lengths and windows in model
+years go into an annex, committed at step 4 before the first production run. The annex may fill the placeholders A1 to A12
+and nothing else; it may not change a class, threshold, convention or reading. Pilot runs (step 5) may inform the annex
+through positions, spreads, hysteresis in forcing and cost; they compute none of the rates named here. Any later change is
+an amendment committed before the values it concerns, as in the control without feedback.
+
+Placeholders for the annex.
+A1  Model and configuration; the control parameter F (for example a freshwater flux in Sv); the fold F_c, the last value of
+    F at which the on state exists, taken from the pilot hysteresis.
+A2  The state pair: the on state O and the edge state E on the basin boundary between O and the collapsed state C. If the
+    model has more than two attractors, the pair is named before any run.
+A3  The forcing grid: at least six values from the middle of the bistable range (in F, from the pilot hysteresis) to the
+    fold, at least three of them planned in the band NEAR (section 1.6).
+A4  Observables: Psi, the maximum of the annual mean Atlantic overturning streamfunction north of 20 N and below 500 m, in
+    Sv; a second coordinate X for the escape box (a North Atlantic salinity or density contrast, named in the annex).
+A5  Veros noise: additive, in the surface freshwater flux, independent of the ocean state, one amplitude at every F; the
+    amplitude is set from positions and spreads alone (section 1.4 must hold at every value of the grid). PlaSim-LSG:
+    amplitude of the seeded perturbation of the atmospheric temperature that separates the escape members.
+A6  Lengths in model years: transient T_trans and minimal valid length T_track of the edge track; refinement distance
+    delta of the bisection in Psi; spin-up and length of the on-attractor and off-attractor runs; pulse window [t1, t2]
+    with t2 > 2 t1; maximum length of the escape runs; spacing of the starting points along the track.
+A7  Ensemble sizes: N0 escape members per value (at least 300); N_r pulse pairs per value (at least 50).
+A8  Half-widths of the escape box as a fraction f_B (at most 0.25) of the distance between the means of O and E in Psi and in
+    X; never in standard deviations of the track, whose spread vanishes when E is steady and the track is deterministic.
+A9  Newton-Krylov tolerance; Krylov dimensions m and 2m; map time tau; finite-difference step of the Jacobian-vector
+    products.
+A10 The pulse: region, shape and size, the size fixed as a fraction (at most 0.1) of the distance in Psi between O and E.
+A11 Base seeds (section 1.8).
+A12 Record lengths L of the RAPID array, the reanalyses GLORYS12 and ORAS5 and the SST fingerprints of the AMOC, as in
+    Fig. 1e of the manuscript.
+
+1. COMMON DEFINITIONS
+
+1.1 Units. Time in model years, rates in 1/yr, e-folding times as 1/rate in years. Ratios carry no units, so the time-unit
+conversion of the box model drops out of S1 to S5.
+
+1.2 Deterministic rates (single eigenvalues). Recovery: mu_1 = -Re of the eigenvalue of the linearised dynamics at O with
+the largest real part, the slowest decaying mode; a complex pair enters through its real part. Escape: lambda_u = Re of the
+eigenvalue of E with the largest real part. Both are single eigenvalues; no range, midpoint or sum of exponents enters.
+Estimation: Newton-Krylov for the steady state, Arnoldi on the linearised time-tau map with Jacobian-vector products by
+finite differences (A9); for a map eigenvalue nu the rate is ln|nu| / tau. A value is CONVERGED if the Newton residual is
+below the tolerance of A9 and the eigenvalue at Krylov dimension m differs by at most 5 percent from that at 2m; its
+interval spans the two values, each widened by its Ritz residual. Otherwise the value is NOT CONVERGED and is not judged.
+Edge state that is not steady: if Newton-Krylov started from the mean of the valid edge track does not converge to a state
+within one standard deviation of the track in Psi, E counts as time-dependent and lambda_u is replaced by Lambda_E, the
+mean growth rate of the distance in Psi between the two members of each bisection pair, fitted over the valid track
+between refinements. Values with Lambda_E are labelled LYAPUNOV and judged under the same classes, reported as a
+different quantity.
+
+1.3 Escape rate kappa (primary escape convention). N0 members start from points of the valid edge track, equally spaced in
+time (A6). In Veros each member gets its own noise seed; in PlaSim-LSG each gets a seeded perturbation of the atmospheric
+temperature field (amplitude in A5). N(t) counts the members that have not left the box B. B is a
+rectangle in (Psi, X), centred on the mean of the valid edge track, half-widths from A8. kappa = minus the slope of a least
+squares fit of ln(N(t)/N0) against t over [t_a, t_b], with t_a the first time at which N/N0 <= 0.9 and t_b the last time at
+which N >= max(30, 0.05 N0). Interval: the union of the 95 percent bootstrap interval over members (1000 resamples, seeded)
+and the range of kappa over three disjoint thirds of the starting points (rule R5 of the box model).
+
+1.4 Exclusion condition of the escape box, checked before any kappa is computed. B must be disjoint from the rectangle of
+plus and minus 3 standard deviations around the mean of the on attractor: in at least one coordinate the gap between the
+mean of O and the nearest edge of B is at least 3 standard deviations of O in that coordinate. The same condition holds for
+the collapsed attractor C. If it fails, the half-width in the failing coordinate is halved once (a decision from positions
+and spreads alone); if it still fails, kappa at that value is VOID and is not quoted. Reported at every value: the gaps in
+standard deviations and the share of members that leave B and re-enter it before t_b; a share above 5 percent flags the
+value. (Reason: without feedback at sigma0 = 0.923 the box lay 0.1 and 1.3 standard deviations from the on mean, so re-entries
+entered N(t), register entry 17.)
+
+1.5 Recovery rate r (primary recovery convention). The default depends on the atmosphere.
+Veros (atmosphere independent of the ocean): the pulse estimate. N_r pairs of runs start from points of the on attractor
+(spacing A6): one run with the pulse of A10 at t = 0 and one without, both with the same noise seeds. D(t) is the mean over
+pairs of the difference in Psi. r = minus the slope of a least squares fit of ln|D(t)| against t over [t1, t2] (A6): one
+number, which estimates mu_1 when the slowest mode projects on Psi. Interval: 95 percent bootstrap over pairs (1000
+resamples, seeded). Secondary r' with the window [2 t1, t2], reported; if r and r' differ by more than a factor 1.25, the
+value is flagged MULTI-MODE and both ratios are reported, with r judged.
+PlaSim-LSG (atmosphere responds to the ocean): r = mu_1 of the LSG ocean-only control forced by the mean surface fluxes of
+O, the local eigenvalue at the mean state; it requires the position check of S5 for O, otherwise r is NOT APPLICABLE at that
+value. The pulse estimate, with both runs of a pair started from the same atmospheric state, is reported as secondary.
+Reason: when the atmosphere is chaotic and responds to the ocean, the two runs of a pulse pair decorrelate. In the box model
+with feedback the kick estimate missed the recovery range by factors 0.66 to 2.06 (rule R3 of the review controls; 0.919
+against 0.675 to 0.724 at sigma0 = 0.900), while the local eigenvalue at the mean position of the on state matched it
+within 1.01 to 1.06 (rule E2 of Extended Data Table 2 of the manuscript). Without feedback both runs of a pair share the atmospheric trajectory, and
+the pulse measures the decay of the ocean alone. The default for the coupled model is a choice flagged for the author.
+No midpoint or upper end of a range is used anywhere in this rule.
+
+1.6 Distance to the fold and matching by recovery rate. rho = mu_1(F) / mu_1,ref, with mu_1 the deterministic slowest
+eigenvalue at O (Veros: deterministic model; PlaSim-LSG: LSG control at the mean fluxes of O), which carries no sampling
+noise, so the banding selects no values through the noise of a judged denominator. mu_1,ref is mu_1 at F_mid = (F_lo + F_c)/2,
+the middle of the bistable range from the pilot hysteresis (A1 gives F_lo and F_c), interpolated linearly between the two
+values of the grid that bracket F_mid (the grid includes values on both sides of F_mid). Bands by point estimate: AWAY if
+rho >= 0.75, NEAR if rho <= 0.5, TRANSITION in between (reported, not judged). The bands come from measured recovery rates
+alone; no reduced model and no value of F enters them (the matching by u0 failed in entry 17). Check of the rule on the stored box
+model (local eigenvalue at the on mean, crises at 0.816 and 0.9273, F_mid = 0.872): AWAY at 0.800 to 0.890, TRANSITION at
+0.900 and 0.910, NEAR at 0.920 to 0.926, the split found in the coupled box model. A reference at the value farthest from
+the fold (0.800) would have put 0.900, with ratio 0.98, into NEAR.
+Matching across variants (Veros against PlaSim-LSG, or any two runs that are compared at the same distance to the fold):
+two values are matched if their point estimates of rho differ by at most 10 percent. If a
+planned comparison has no matched value, one extra value of F is placed by linear interpolation of mu_1^2 against F between
+the two bracketing values (normal form of a fold) and run once; if it is still unmatched, the comparison is NOT MATCHED.
+Comparisons within one model at one F (S2, S5, V1) need no matching and report r / mu_1 at that F instead.
+
+1.7 Ratios, intervals and classes. Every ratio puts the escape quantity over the recovery quantity. Its interval is
+[escape_lo / recovery_hi, escape_hi / recovery_lo] from the intervals of 1.2, 1.3 and 1.5. Classes: INSIDE if the interval
+lies within [0.8, 1.25]; ABOVE if it lies above 1.25; BELOW if it lies below 0.8; STRADDLING otherwise. A value marked NOT
+CONVERGED, VOID or NOT MATCHED is not judged. Band verdict: at least two judged values in the band are needed, otherwise
+the band is NOT REACHED; the band takes the class shared by all its judged values, otherwise it is MIXED with the classes
+named.
+
+1.8 Seeds. Every random draw is seeded and its seed recorded: the noise of each member (base seed plus member index), the
+atmospheric perturbations, the start vectors of Arnoldi, the bootstrap resamples, the choice of starting points on tracks
+and attractors. A run without a recorded seed is not used. Repeat check: one member per value is run twice with the same
+seed and must agree in Psi within 1e-10 relative (bitwise on a CPU; the tolerance covers reductions on a GPU).
+
+1.9 Edge tracking. Bisection on the initial condition between O and C, with a refinement whenever the two members of the
+pair separate by more than delta in Psi (A6). A track is valid if, after the transient T_trans, it reaches a length of at
+least T_track model years with neither member of the final pair on an attractor. Validity is set in model years; the number
+of bisections is no criterion. Veros: tracking in the deterministic model (noise off); if E is steady the track
+converges to it, and the escape members of 1.3 start from E with the noise on. PlaSim-LSG: tracking in the coupled model. Reported, not judged: kappa times T_track (the number of e-folding times the track covers).
+
+1.10 Estimator checks before any real-model ratio is judged.
+V0 (box model, on the laptop, after this rule is committed; its parameters are fixed here).
+ (a) Escape counting. The code of 1.3, run with the stored box full1 (bounding box of the track after its spin-up) and the
+     stored fit window (N/N0 between 0.03 and 0.7) on the stored track at sigma0 = 0.900 with F1 = 0.1, must reproduce
+     kappa = 0.6864 within 5e-4 (a test of the implementation). The estimator of 1.3 and 1.4 (half-widths 0.25 of the
+     distance between the means of O and E, window of 1.3) is reported beside it, not judged.
+ (b) Pulse with an atmosphere independent of the ocean (F1 = 0, sigma0 = 0.900, the analogue of Veros): 200 pairs from
+     on-attractor states 0.25 time units apart after a spin-up of 10, pulse 0.01 in (T, S) along the unit vector from the on
+     mean toward the saddle of the averaged ocean, window [t1, t2] = [0.25, 2.5] time units, secondary [0.5, 2.5]. With
+     F1 = 0 the atmospheric equations contain no oceanic variable, so both runs of a pair share the atmospheric trajectory.
+     PASS if the 95 percent interval of r overlaps the stored recovery range without feedback at 0.900, [0.643, 0.677]
+     (r_hi 0.677; r_lo = 2 r_mid - r_hi with r_mid 0.660).
+ (c) The same pulse with feedback (F1 = 0.1, the analogue of the coupled model), reported, not judged; the kick test R3
+     gave 0.919 against the recovery range [0.675, 0.724] at this value.
+ (d) Reported, labelled as computed after this rule: the classes of kappa / r near the fold in the conventions of this
+     rule, without feedback at 0.920 (r from (b)) and with feedback at 0.920 to 0.926 (r the local eigenvalue at the on
+     mean, the analogue of mu_1 of the control); they give the box-model expectation of S4 in the conventions of the real
+     model.
+ If (a) or (b) fails, no real-model ratio is judged until the cause is found and an amendment is committed.
+V1 (deterministic runs: Veros without noise, or the LSG ocean-only control). At every AWAY value, the pulse estimate r of
+1.5 run without noise must lie within [0.9, 1.1] of mu_1. If it fails at any AWAY value, every ratio that uses r carries the
+flag ESTIMATOR and the reading names it.
+
+2. WHAT THE BOX MODEL SAYS (RESTATED FROM ENTRIES 16 AND 17; THE READINGS REST ON THESE FACTS)
+
+B1 In the averaged ocean with Stommel's flow law and a forcing common to both states, the unstable eigenvalue of the saddle
+   equals the slowest decay rate of the on state at every forcing value (an identity of the model).
+B2 With a flow law quadratic in the difference of T and S (Cessi), the same ratio is 0.5 to 0.8 in the averaged-ocean check.
+B3 At a saddle-node fold, the eigenvalues of the merging node and saddle both tend to zero and their ratio tends to 1 at
+   leading order, for any smooth flow law (normal form). This needs E to be the saddle that merges with O at the fold.
+B4 Away from the fold (sigma0 = 0.900) kappa-hat / r_mid is 0.98 [0.90, 1.08] with feedback (F1 = 0.1) and 1.01 [0.93,
+   1.10] without (F1 = 0): INSIDE in both.
+B5 Escape follows the unstable eigenvalue of the closed averaged ocean at the edge state within factors 0.91 to 1.09 at all
+   nine values of the bistable range (C4 of the closed test).
+B6 Near the fold with feedback (0.920 to 0.926): kappa-hat / r_mid 1.52 to 1.56, ABOVE; kappa-hat / r_hi 1.37 to 1.42,
+   STRADDLING; local eigenvalues of the averaged ocean at the measured positions of the two states give 1.38 to 1.42; the
+   response term of the closed averaged ocean gives 0.95 to 0.96. Within the width of the recovery range the asymmetry
+   follows from the different positions of the two states, that is from their different mean forcing, and the response
+   term of the Jacobian does not produce it.
+B7 Near the fold without feedback: one usable value, 1.23 [1.10, 1.42] at 0.920, STRADDLING (the value at 0.923 is not
+   quoted because its box held part of the on attractor). Descriptive: the edge track sits on the averaged saddle within
+   3e-4 at 0.900 and 0.920, and the on state lies 0.005 to 0.008 from the averaged on state, toward the saddle.
+
+Where the box model gives no clear expectation.
+(i) Which flow law a real ocean follows. S1 and S3 away from the fold are therefore open in both directions.
+(ii) The ratio near the fold in an ocean-only model with noise independent of the ocean: B7 straddles, with one usable
+     value.
+(iii) The ratio near the fold in a coupled model under a single-number recovery convention: B6 is ABOVE with the midpoint of
+     the recovery range and STRADDLING with its upper end. The box model leans toward ABOVE here (point values 1.37 to 1.42
+     under both single-number readings), and that lean is no prediction.
+(iv) Any rate or time in model years: the time unit of the box model is not calibrated to a real ocean.
+Clear expectations: S1b (from B3), S2 (from B5 and the weak-noise limit of escape from a saddle), and S3 given the class of
+S1 (from B4).
+
+3. PREDICTIONS
+
+S1  Eigenvalue identity away from the fold (deterministic).
+Quantity: R_det = lambda_u / mu_1 (1.2) at the AWAY values of rho.
+Convention: single eigenvalues at both states; Lambda_E in place of lambda_u where E is time-dependent (label LYAPUNOV).
+Matching: bands by rho (1.6); both eigenvalues at the same F.
+Classes and band verdict: 1.7.
+The plan holds two hypotheses here, and each class has a reading:
+ INSIDE: the identity of the averaged Stommel ocean (B1) carries over to the real ocean away from the fold, and the
+   observable recovery rate gives the deterministic escape rate of the edge state.
+ BELOW: the ratio behaves as with the quadratic flow law (B2); equality is special to Stommel's law, and the recovery rate
+   overstates the escape rate.
+ ABOVE: neither flow law of the box model gives this; no box-model reading; reported as found.
+ STRADDLING or MIXED: undecided; the intervals are reported.
+Veros: tested in the deterministic model (noise off), at O and E from Newton-Krylov and Arnoldi, or with the LYAPUNOV
+substitute.
+PlaSim-LSG: the coupled model has no steady states (chaotic atmosphere), so S1 is tested in the LSG ocean-only control
+forced by the mean surface fluxes of O, common to both states, if that control has a steady on state and a steady saddle
+that pass the position check of S5. The result speaks for the flow law of the LSG ocean and says nothing about the coupled
+model.
+
+S1b Normal form toward the fold (deterministic).
+Quantity: R_det at the NEAR values of rho.
+Precondition: E merges with O at the fold, that is the distance in Psi between O and E falls with every step of the grid
+toward the fold and at the value nearest the fold is below one third of its value at the reference. Otherwise S1b is NOT
+APPLICABLE, and the readings of S4 that use it are dropped.
+Classes: HOLDS if R_det is INSIDE at every judged NEAR value; FAILS if R_det at the value nearest the fold is ABOVE or BELOW;
+OPEN otherwise.
+Expectation: HOLDS (B3).
+ HOLDS: consistent with a simple saddle-node fold, and the eigenvalue estimates behave as the normal form requires.
+ FAILS: the on state is lost by a different bifurcation, E is a different saddle, or the eigenvalue estimates are wrong;
+   the cause is named before S4 is read.
+ OPEN: reported.
+Veros: tested in the deterministic model. PlaSim-LSG: in the LSG control alone, with the reading of S1.
+
+S2  Escape follows the unstable eigenvalue.
+Quantity: Q = kappa / lambda_u at every judged value of both bands. Veros: kappa of the noisy model over lambda_u of the
+deterministic model at the same F. PlaSim-LSG: kappa of the coupled model over lambda_u of the LSG control forced by the
+mean surface fluxes of E at the same F (each state with its own fluxes, as in C4 of the closed test).
+Convention: kappa from 1.3 with the box of 1.4; single eigenvalue from 1.2.
+Matching: same F by construction. Veros reports r / mu_1 at that F; outside [0.8, 1.25] it flags the value, since the noise
+has then moved the on state. PlaSim-LSG requires the position check of S5 for E, otherwise NOT APPLICABLE at that value.
+Classes: 1.7.
+Expectation: INSIDE (B5; for weak noise the escape rate from a box around a saddle tends to its unstable eigenvalue).
+ INSIDE: the lifetime of the edge state measures its unstable eigenvalue, so the ratios of S3 and S4 compare two
+   eigenvalue-type rates.
+ BELOW: members stay near E longer than the eigenvalue implies (re-entries, a box larger than the linear region, or a
+   time-dependent E); S3 and S4 are then read as statements about lifetimes.
+ ABOVE: members leave faster than the eigenvalue implies. Veros: the noise is too strong for the barrier at that value.
+   PlaSim-LSG: the control at the mean fluxes of E misses part of the dynamics of E.
+ STRADDLING or MIXED: reported.
+
+S3  Escape and recovery away from the fold (with noise).
+Quantity: R = kappa / r at the AWAY values of rho.
+Convention: kappa from 1.3, r from 1.5 (one number; r' secondary).
+Matching: bands by rho (1.6).
+Classes: 1.7.
+Expectation: INSIDE if S1 is INSIDE, BELOW if S1 is BELOW (B4, with B5); none if S1 is ABOVE, STRADDLING or not reached.
+Veros (noise independent of the ocean):
+ INSIDE: away from the fold the observable recovery gives the escape rate of the edge state in an ocean model with noise
+   independent of the ocean.
+ BELOW or ABOVE: it does not; with S1 in the same class the cause lies in the flow law; with S1 INSIDE the cause lies in the
+   noise or the estimators (read with V1 and S2).
+ STRADDLING or MIXED: reported.
+PlaSim-LSG (atmosphere responds to the ocean):
+ INSIDE: the equality holds with an atmosphere that responds to the ocean; with B4, equality away from the fold then holds
+   in the box model with and without the response and in PlaSim-LSG with it.
+ BELOW or ABOVE: the equality fails in the coupled model away from the fold. With S1 of the control in the same class, the
+   cause lies in the flow law of the LSG ocean; with S1 of the control INSIDE, it lies in the coupling.
+ STRADDLING or MIXED: reported.
+
+S4  Escape and recovery near the fold (revised separation prediction).
+Quantity: R = kappa / r at the NEAR values of rho; the ratio with r' is reported beside it.
+Convention: as S3.
+Matching: bands by rho; Veros and PlaSim-LSG are compared at matched rho (1.6).
+Classes: 1.7.
+The plan stated that noise independent of the ocean keeps R inside [0.8, 1.25] and that forcing which responds to the ocean
+takes it above 1.25. The box model does not support this as written (B6, B7), and no class is predicted here. The rule
+fixes the reading of each class. With S1b HOLDS, the deterministic ratio tends to 1 toward the fold, so an R outside [0.8,
+1.25] near the fold needs a cause beyond the eigenvalues at a common forcing: the noise (Veros) or different mean forcing of
+the two states (PlaSim-LSG, tested in S5).
+Veros (noise independent of the ocean):
+ INSIDE: no asymmetry near the fold without an atmosphere that responds; the observable recovery gives the escape rate
+   across the tested range.
+ ABOVE: an asymmetry arises with noise independent of the ocean, so in this model family it cannot serve as a signature of
+   an atmosphere that responds. Reported with it: r / mu_1, Q of S2 and the shift of the mean on state from the
+   deterministic O, to place the asymmetry in recovery or escape (B7 found the on state displaced toward the saddle).
+ BELOW: no box-model reading; reported as found.
+ STRADDLING or MIXED: open; Veros does not settle whether the asymmetry needs a responding atmosphere.
+PlaSim-LSG (atmosphere responds to the ocean):
+ INSIDE: no asymmetry near the fold in the coupled model; B6 does not carry over to this model.
+ ABOVE: an asymmetry as in B6; its source is read from S5.
+ BELOW: no box-model reading; reported as found.
+ STRADDLING or MIXED: open.
+Joint reading, if both models are run and at least two NEAR values are matched in rho:
+ Veros INSIDE and PlaSim-LSG ABOVE: the asymmetry appears in the model whose atmosphere responds to the ocean and is absent
+   with noise independent of the ocean, in these two models.
+ Veros ABOVE and PlaSim-LSG ABOVE: the asymmetry does not need a responding atmosphere.
+ Both INSIDE: no asymmetry near the fold in either real model; the asymmetry of B6 is a property of the box model.
+ Veros ABOVE and PlaSim-LSG INSIDE: no box-model reading; reported as found.
+ Any STRADDLING, MIXED, NOT MATCHED or NOT REACHED: open.
+Limit of the joint reading: Veros and PlaSim-LSG differ in ocean model, grid and physics as well as in the atmosphere, so the
+contrast is weaker than F1 = 0 against F1 = 0.1 within one model. A contrast within one family (the LSG control with
+additive noise in its fluxes) is not planned and would need its own rule.
+
+S5  Source of a near-fold asymmetry in the coupled model (PlaSim-LSG with its LSG control).
+Quantities at each NEAR value. With the default recovery convention of 1.5 (r = mu_1 of the control at the mean fluxes of O),
+the coupled ratio of S4 factors exactly as R = Q x R_com x G, with Q = kappa / lambda_u(fluxes of E) from S2,
+R_com = lambda_u(fluxes of O) / mu_1(fluxes of O), the ratio at common forcing (the case of B1), and
+G = lambda_u(fluxes of E) / lambda_u(fluxes of O), the change of the unstable eigenvalue between the mean fluxes of the two
+states (the analogue of the different positions in B6). The mean fluxes are taken from the coupled runs of S4 at that F.
+Position check before any eigenvalue of the control is read: the steady state of the control at the mean fluxes of a state
+lies within one temporal standard deviation in Psi (from the coupled run) of the coupled mean of that state, for O and for E.
+If it fails for either state, S5 is NOT APPLICABLE at that value (the closed test failed this check for the on state, C1 of
+entry 16, so this outcome is possible). If the control needs a restoring term to stay stable, the annex names it and the
+readings state that the control then contains a response of the surface flux to the ocean.
+Classes: Q and R_com under 1.7; G reported with its interval and classed under 1.7 as well.
+Readings, used when S4 is ABOVE or STRADDLING for PlaSim-LSG and reported in every case:
+ Q INSIDE, R_com INSIDE and G ABOVE: the coupled ratio follows from the different mean surface fluxes of the two states,
+   with an ocean whose flow law gives equal rates at common fluxes (as B6 in the box model).
+ Q INSIDE and R_com outside [0.8, 1.25]: the flow law of the LSG ocean adds its own departure at common fluxes; G and R_com
+   are both stated.
+ Q ABOVE or BELOW: escape does not follow the unstable eigenvalue of the control at the fluxes of E; the remainder comes from
+   fluctuations or from the response of the fluxes to the ocean on the time scale of the rates. The box model gives no
+   reading for its sign (the response term of the closed averaged ocean gave 0.95 to 0.96, B6).
+ Any STRADDLING: open.
+The secondary pulse estimate of r gives R' = kappa / r_pulse; R' / R is reported as a check of the recovery convention.
+Veros: not applicable. A fixed climatology gives one atmospheric forcing to both states; where the setup restores the
+surface temperature, the mean heat fluxes differ between states as part of the ocean model, and that difference is not
+tested here.
+
+S6  Time scales against the records.
+Quantities: the e-folding times 1/kappa, 1/r, 1/mu_1 and 1/lambda_u in model years at every judged value, with intervals
+from 1.2, 1.3 and 1.5; record lengths L from A12.
+Classes for each rate and record: RESOLVED if the interval of the e-folding time lies at or below L/2 (the half-record lines
+of the box-model figures); UNRESOLVED if it lies above L; MARGINAL otherwise.
+Expectation: none from the box model (B, item iv).
+Readings, the same for both models:
+ RESOLVED: a record of that length covers at least two e-folding times of the rate in that model, so a record of the real
+   ocean could constrain the rate if the real ocean had that rate.
+ MARGINAL: a record covers one to two e-folding times; reported.
+ UNRESOLVED: the record is shorter than one e-folding time; the ratios of S3 and S4 are then statements about the models and
+   cannot be tested from observed records of that length.
+Rates in model years are reported for each model on its own; the two models are compared in rho and in ratios.
+
+4. WHAT EACH CANDIDATE CAN TEST
+
+Veros, ocean-only with fixed climatology and additive noise independent of the ocean. Can test S1 and S1b (deterministic,
+if Newton-Krylov and Arnoldi are feasible on the chosen grid, otherwise S1 with the LYAPUNOV substitute), S2, S3, S4 on the
+side of noise independent of the ocean, and S6. Cannot test S5 or any statement about an atmosphere that responds to the
+ocean: an asymmetry near the fold found in Veros cannot be attributed to an atmosphere. With several coexisting states in
+this model family (register entry 15), the pair named in A2 decides which basin boundary is tested.
+PlaSim-LSG, coupled, with an atmosphere that responds to the ocean, and the LSG ocean-only control forced by the mean
+surface fluxes of each state. Can test S2 (with lambda_u of the control), S3, S4 on the side of a responding atmosphere, S5
+and S6; S1 and S1b in the control alone. Cannot give deterministic eigenvalues of the coupled model, and cannot switch the
+response of the atmosphere off within the same model, so the contrast of S4 with noise independent of the ocean needs Veros
+or a stochastic LSG control under its own rule.
+One model alone: each prediction is read for that model, and the joint reading of S4 is NOT REACHED.
+
+5. USE OF THE OUTCOMES
+
+Each reading licenses its statement for the tested model, band and conventions and for nothing wider. No outcome licenses a
+mechanism statement; wording of a mechanism and the headline stay with the author (rule 31). The plan's sentence that
+forcing which responds to the ocean takes the ratio above 1.25 is withdrawn as a prediction. A finding that the asymmetry
+appears in the coupled model and follows from the different mean surface fluxes of the two states needs PlaSim-LSG ABOVE in
+S4 and, in S5, Q and R_com INSIDE with G ABOVE, and its contrast with noise independent of the ocean needs the joint reading Veros INSIDE and
+PlaSim-LSG ABOVE.
+Step 3 (novelty gate). If a paper reports both rates, or eigenvalues at both states, the classes of this rule are computed
+from the reported numbers and intervals (a ratio without a reported interval counts as STRADDLING) and labelled as a test
+with published numbers. Rates, lifetimes and eigenvalues read in those papers are listed in the annex with the prediction
+each bears on; none of them sets a window, box, grid or amplitude of the annex.
+
+6. ORDER AND COMPUTE
+
+V0 runs on the laptop after this rule is committed (box model, at most 4 cores, the cost of the stored escape-rate runs plus
+the pulse pairs). All real-model runs belong to steps 5 and 6 on the cluster; none runs on the laptop. Order: annex
+committed; V0 and V1; tracks and the exclusion check of 1.4; kappa, r and eigenvalues; verdict script; result file. No
+value of S1 to S6 is viewed before V0 has passed.

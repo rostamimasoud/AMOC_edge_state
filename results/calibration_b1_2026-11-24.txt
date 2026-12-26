@@ -1,0 +1,23 @@
+Calibration of the sampled uncertainty exponent on the exactly solvable escape map (benchmark B1)
+Produced by scripts/b1_alpha_calibration.jl on 24 Nov 2026 (random seed 11).
+Maps (s, N = s - 2): unstable exponent log(s), escape rate log(s/(s-2)), exact alpha = 1 - log(N)/log(s) = kappa/lambda.
+Design: generic perturbation sizes drawn in bands [eps, 2 eps), 9 values of eps = 2^-3 to 2^-11 (2.5 decades),
+100000 pairs per eps, 30 replicates per map, 90 percent bootstrap interval of the slope of log f against log eps.
+
+map        alpha     bias of alpha-hat   sd        median abs error   coverage of the exact value by the interval
+(4,2)      0.5000    -13.6 %             0.4 %     13.6 %             0.00
+(6,4)      0.2263     -9.9 %             0.4 %     10.0 %             0.00
+(10,8)     0.0969    -13.0 %             0.8 %     13.0 %             0.00
+(20,18)    0.0352    -13.9 %             2.0 %     13.5 %             0.00
+(50,48)    0.0104    -20.1 %             5.6 %     19.6 %             0.03
+(100,98)   0.0044    -19.4 %            16.8 %     18.1 %             0.63
+(300,298)  0.0012    -62.3 %            53.4 %     55.6 %             0.73
+
+Reading: down to alpha of about 0.035 the error of alpha-hat is a systematic window bias of 10 to 14 percent that the bootstrap
+interval does not contain (coverage 0.00); below alpha of about 0.005 the statistical error dominates (sd 17 percent at 0.0044,
+53 percent at 0.0012). With this design alpha is measurable (corrected relative uncertainty of at most 30 percent) from about
+alpha = 0.004. The foundation system has alpha = 0.001 to 0.003 at the published timescale parameter: not measurable by sampling.
+Aligned perturbation sizes (powers of the slope) and sizes with a terminating expansion give pair statistics that depend on the
+number of differing digits and are not used; double precision labels are noise after about 53/log2(s) iterations (s = 20: 12 steps).
+Other checks of the same module (test/escape_map_check.jl): escape rate within 0.2 percent of log(s/N); share of boundary boxes equal
+to (N/s)^n; basin entropy of aligned boxes within 0.3 percent of (N/s)^n log 2; boundary-box entropy within 0.4 percent of log 2.

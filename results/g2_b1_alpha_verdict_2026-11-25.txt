@@ -1,0 +1,85 @@
+RESULT OF GATE G2-A: ESTIMATORS OF THE UNCERTAINTY EXPONENT ON BENCHMARK B1 (80 HOLD-OUT ESCAPE MAPS)
+Protocol: results/decision_rule_g2_benchmarks_2026-11-25.txt (commit e9101ff, written and committed before the runs).
+Runs: scripts/g2_alpha_coverage.jl, 25 Nov 2026, 13:56 to 14:30 local, four single-thread processes; 20 replicates per map and arm.
+Tables below are the output of the verdict script of the protocol (tools/g2_verdict_analysis.py of the project folder) and of
+tools/g2_pu_summary.py; combinations: P plain slope, L fit of A eps^alpha + B eps; 0 window at shift 0, M mean of shifts 0..6
+with its bootstrap, U mean of shifts 0..6 with the union of the bootstrap intervals of the shifts.
+
+PRIMARY: pooled coverage C, b90 = 90th percentile of |bias| over the maps of the bin, median relative width, verdict
+arm 100000 P0 | [0.004,0.01) n=16 C=0.766 b90=0.166 w=0.30 FAIL | [0.01,0.03) n=16 C=0.456 b90=0.175 w=0.11 FAIL | [0.03,0.1) n=16 C=0.222 b90=0.129 w=0.06 FAIL | [0.1,0.3) n=16 C=0.134 b90=0.083 w=0.03 FAIL | [0.3,0.8) n=16 C=0.078 b90=0.145 w=0.02 FAIL 
+arm 100000 PM | [0.004,0.01) n=16 C=0.903 b90=0.023 w=0.17 PASS | [0.01,0.03) n=16 C=0.803 b90=0.031 w=0.06 FAIL | [0.03,0.1) n=16 C=0.537 b90=0.027 w=0.03 FAIL | [0.1,0.3) n=16 C=0.203 b90=0.034 w=0.02 FAIL | [0.3,0.8) n=16 C=0.000 b90=0.068 w=0.02 FAIL 
+arm 100000 PU | [0.004,0.01) n=16 C=1.000 b90=0.023 w=0.58 CONS | [0.01,0.03) n=16 C=1.000 b90=0.031 w=0.36 CONS | [0.03,0.1) n=16 C=1.000 b90=0.027 w=0.28 CONS | [0.1,0.3) n=16 C=0.984 b90=0.034 w=0.27 CONS | [0.3,0.8) n=16 C=0.966 b90=0.068 w=0.20 CONS 
+arm 100000 L0 | [0.004,0.01) n=16 C=0.631 b90=0.276 w=0.53 FAIL | [0.01,0.03) n=16 C=0.434 b90=0.217 w=0.18 FAIL | [0.03,0.1) n=16 C=0.128 b90=0.315 w=0.11 FAIL | [0.1,0.3) n=16 C=0.222 b90=0.676 w=0.07 FAIL | [0.3,0.8) n=16 C=0.222 b90=0.660 w=0.07 FAIL 
+arm 100000 LM | [0.004,0.01) n=16 C=0.853 b90=0.034 w=0.23 PASS | [0.01,0.03) n=16 C=0.794 b90=0.025 w=0.08 FAIL | [0.03,0.1) n=16 C=0.428 b90=0.037 w=0.04 FAIL | [0.1,0.3) n=16 C=0.553 b90=0.036 w=0.03 FAIL | [0.3,0.8) n=16 C=0.359 b90=0.120 w=0.03 FAIL 
+arm 100000 LU | [0.004,0.01) n=16 C=1.000 b90=0.034 w=1.67 CONS | [0.01,0.03) n=16 C=1.000 b90=0.025 w=1.09 CONS | [0.03,0.1) n=16 C=1.000 b90=0.037 w=0.63 CONS | [0.1,0.3) n=16 C=1.000 b90=0.036 w=0.34 CONS | [0.3,0.8) n=16 C=1.000 b90=0.120 w=0.75 FAIL 
+arm 10000  P0 | [0.004,0.01) n=16 C=0.838 b90=0.231 w=0.97 FAIL | [0.01,0.03) n=16 C=0.706 b90=0.154 w=0.29 FAIL | [0.03,0.1) n=16 C=0.472 b90=0.131 w=0.13 FAIL | [0.1,0.3) n=16 C=0.347 b90=0.123 w=0.06 FAIL | [0.3,0.8) n=16 C=0.113 b90=0.169 w=0.05 FAIL 
+arm 10000  PM | [0.004,0.01) n=16 C=0.866 b90=0.096 w=0.56 PASS | [0.01,0.03) n=16 C=0.881 b90=0.025 w=0.17 PASS | [0.03,0.1) n=16 C=0.800 b90=0.032 w=0.08 FAIL | [0.1,0.3) n=16 C=0.472 b90=0.034 w=0.04 FAIL | [0.3,0.8) n=16 C=0.169 b90=0.069 w=0.05 FAIL 
+arm 10000  PU | [0.004,0.01) n=16 C=0.981 b90=0.096 w=1.69 CONS | [0.01,0.03) n=16 C=1.000 b90=0.025 w=0.62 CONS | [0.03,0.1) n=16 C=1.000 b90=0.032 w=0.37 CONS | [0.1,0.3) n=16 C=0.997 b90=0.034 w=0.32 CONS | [0.3,0.8) n=16 C=0.994 b90=0.069 w=0.27 CONS 
+arm 10000  L0 | [0.004,0.01) n=16 C=0.844 b90=0.321 w=1.54 FAIL | [0.01,0.03) n=16 C=0.725 b90=0.267 w=0.52 FAIL | [0.03,0.1) n=16 C=0.497 b90=0.330 w=0.23 FAIL | [0.1,0.3) n=16 C=0.431 b90=0.522 w=0.13 FAIL | [0.3,0.8) n=16 C=0.334 b90=0.664 w=0.14 FAIL 
+arm 10000  LM | [0.004,0.01) n=16 C=0.853 b90=0.073 w=0.67 PASS | [0.01,0.03) n=16 C=0.866 b90=0.037 w=0.23 PASS | [0.03,0.1) n=16 C=0.759 b90=0.042 w=0.11 FAIL | [0.1,0.3) n=16 C=0.725 b90=0.040 w=0.07 FAIL | [0.3,0.8) n=16 C=0.531 b90=0.121 w=0.08 FAIL 
+arm 10000  LU | [0.004,0.01) n=16 C=0.981 b90=0.073 w=2.57 CONS | [0.01,0.03) n=16 C=1.000 b90=0.037 w=1.67 CONS | [0.03,0.1) n=16 C=1.000 b90=0.042 w=0.91 CONS | [0.1,0.3) n=16 C=1.000 b90=0.040 w=0.46 CONS | [0.3,0.8) n=16 C=1.000 b90=0.121 w=0.92 FAIL 
+
+arm 100000 [0.004,0.01) PU: bias -0.023 .. +0.015, sd median 0.054 max 0.082, width median 0.58
+arm 100000 [0.01,0.03) PU: bias -0.033 .. +0.004, sd median 0.021 max 0.030, width median 0.36
+arm 100000 [0.03,0.1) PU: bias -0.036 .. +0.007, sd median 0.010 max 0.014, width median 0.29
+arm 100000 [0.1,0.3) PU: bias -0.037 .. +0.000, sd median 0.007 max 0.011, width median 0.27
+arm 100000 [0.3,0.8) PU: bias -0.083 .. -0.024, sd median 0.005 max 0.009, width median 0.20
+arm 10000  [0.004,0.01) PU: bias -0.116 .. +0.017, sd median 0.199 max 0.309, width median 1.69
+arm 10000  [0.01,0.03) PU: bias -0.034 .. +0.011, sd median 0.056 max 0.098, width median 0.62
+arm 10000  [0.03,0.1) PU: bias -0.038 .. +0.006, sd median 0.026 max 0.044, width median 0.38
+arm 10000  [0.1,0.3) PU: bias -0.038 .. -0.003, sd median 0.014 max 0.019, width median 0.32
+arm 10000  [0.3,0.8) PU: bias -0.075 .. -0.019, sd median 0.015 max 0.021, width median 0.27
+
+arm 100000 P0: share of maps with coverage >= 0.85: 0.17
+arm 100000 PM: share of maps with coverage >= 0.85: 0.34
+arm 100000 PU: share of maps with coverage >= 0.85: 0.96
+arm 100000 L0: share of maps with coverage >= 0.85: 0.07
+arm 100000 LM: share of maps with coverage >= 0.85: 0.36
+arm 100000 LU: share of maps with coverage >= 0.85: 1.00
+arm 10000 P0: share of maps with coverage >= 0.85: 0.31
+arm 10000 PM: share of maps with coverage >= 0.85: 0.45
+arm 10000 PU: share of maps with coverage >= 0.85: 1.00
+arm 10000 L0: share of maps with coverage >= 0.85: 0.33
+arm 10000 LM: share of maps with coverage >= 0.85: 0.55
+arm 10000 LU: share of maps with coverage >= 0.85: 1.00
+
+Failed replicates (grid too short for the late plateau exit; counted as not covered): 6, all at 1e4 pairs, maps (94,92), (99,97),
+(104,102) with alpha 0.0042 to 0.0047.
+
+READING (verdict rules of section 5 of the protocol)
+- Under the wording of the plan (coverage 85 to 95 percent in every bin) no combination meets G2-A. By the pre-specified rule for
+  this case the limits of PM are stated (most PASS bins, then smallest width): PM passes in the bin [0.004, 0.01) at both arms and
+  in [0.01, 0.03) at 1e4 pairs, with pooled coverage 0.866 to 0.903, close to the lower edge 0.85 for 16 maps; its bootstrap
+  interval under-covers for larger alpha (pooled coverage 0.00 to 0.80 at 1e5 pairs) because the residual systematic error, up
+  to about 7 percent (b90 0.068 in the top bin), exceeds the statistical width.
+- PU is CONSERVATIVE in all five bins at both arms (pooled coverage 0.966 to 1.000, b90 at most 0.068 at 1e5 and 0.096 at 1e4
+  pairs). If the author counts CONSERVATIVE as a pass, PU meets G2-A at both arms, and it is the only combination that does.
+  Its margin shrinks with N: at 1e5 pairs three maps lie below a coverage of 0.85, (12,6) 0.75, (7,3) 0.70 and (13,3) 0.80, all
+  with alpha above 0.27 and negative bias (-3.5 to -5.9 percent); the share of maps with coverage >= 0.85 is 1.00 at 1e4 and 0.96
+  at 1e5 pairs, and the pooled coverage of the top bin falls from 0.994 to 0.966. All 16 maps of the top bin have a negative bias
+  at both arms. With more pairs the interval narrows while the systematic error stays, so the coverage of PU is expected to fall
+  further at larger N.
+- The window at shift 0 (P0, close to the first calibration of 24 Nov 2026) fails in every bin: pooled coverage 0.08 to 0.84,
+  b90 0.08 to 0.23. The mean over shifts 0..6 removes most of the bias in two ways, which the design runs separate
+  (modern/analysis/g2_design_2026-11-25/shift_confound_output.txt of the project folder, tools/g2_shift_confound.py): for small s
+  the pre-asymptotic part falls as the window moves to smaller eps (map (4,2): -10.3 percent at shift 0, -1.1 percent at shift 6,
+  -4.5 percent for the mean), and for large s the log-periodic part averages out (map (20,18): -13.7, +10.6 and +3.0 percent at
+  shifts 0, 3 and 6, -2.7 percent for the mean, whose sd is 1.2 against 1.7 percent for shift 6). The hold-out runs stored shift 0 and the mean only.
+  The linear correction term (L) does not improve on the plain slope on the hold-out maps (LU fails in [0.3, 0.8) with b90 0.12, and its median widths are 1.3 to 3.8 times those of PU).
+- Precision of PU: at 1e5 pairs per eps the relative sd is about 5 percent (largest 8 percent) for alpha 0.004 to 0.01 and at most 3
+  percent above; at 1e4 pairs about 20 percent (largest 31 percent) for alpha 0.004 to 0.01 and below 10 percent above 0.01.
+  The covering interval is wider than the sd suggests: at 1e5 pairs its half-width exceeds 30 percent of alpha on 8 of the 16
+  maps of the bin [0.004, 0.01): seven of the eight maps with alpha below 0.006, and (135,129) with 31 percent. With PU the criterion of
+  rule 3.2 of decision_rule_1_DRAFT (relative uncertainty at most 30 percent) is met at 1e5 pairs from about alpha = 0.006,
+  above the limit 0.004 written there.
+- What transfers to the climate models is the procedure; the numbers belong to B1, whose boundary is exactly self-similar. The
+  procedure needs 15 grid points (W + S, 14 octaves) below the plateau exit, against the 9 points over 2.5 decades of rule 2.3
+  of decision_rule_1_DRAFT, and the interval of rule 2.3 (bootstrap over pairs on one window) is the one that fails here (P0).
+- Packaging note: the verdict script, the map draw and the summaries live in tools/ of the project folder, outside this
+  repository; they are to be copied into it before release so that the repository regenerates this file.
+
+ADDENDUM 26 NOV 2026 (the text above is unchanged)
+The sentence "What transfers to the climate models is the procedure" is refuted by the transfer test on the skew product
+(results/g2b_b2_transfer_2026-11-26.txt): the same procedure, unchanged, is biased by -10 to -19 percent with fast-only perturbations
+and by +37 to +4078 percent in most conditions with a slow component, because B2 has no plateau of f and its pre-asymptotic range
+depends on the perturbation geometry. The result above holds for B1 only.

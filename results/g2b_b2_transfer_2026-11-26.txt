@@ -1,0 +1,79 @@
+TRANSFER TEST OF THE ALPHA ESTIMATOR OF GATE G2-A TO BENCHMARK B2 (SKEW PRODUCT), 26 NOV 2026
+The estimator procedure fixed on the escape map B1 (src/alpha_estimators.jl, protocol results/decision_rule_g2_benchmarks_2026-11-25.txt:
+plateau cut, window of 9 grid points, shifts 0..6, plain or lin fit, bootstrap over bands) was applied unchanged to sampled final states
+of pairs on the skew product (src/skew_product.jl, pair_probabilities; box [-L, L] x [0, 1) with L = 1.2 max|h|, perturbations in
+box-normalised coordinates, slow weight g: 0 = fast variable only, 1 = isotropic, 10 = slow-weighted). No part of the procedure was
+fitted on B2, so these runs are out of sample for it; only the grid (eps = 2^-1 .. 2^-30) and the digit depth (8 / ln a beyond the
+digits of eps) were set for B2. Runs: scripts/g2b_design.jl via scripts/g2b_design_batch.sh, 10 replicates per condition, 1e5 pairs
+per eps, four single-thread processes, 26 Nov 2026 08:31 to 08:53 local. Next to every sampled label the exact probability of the pair
+over a uniform x is stored (noiseless reference). Table: scripts/analysis/g2b_design_analysis.py (bias / sd / coverage in percent and
+share; nP, nL: bias of the noiseless shares at shift 0, shift 6 and for the mean of shifts 0..6; the profile gives the bias of the
+noiseless plain slope of a 9-point window starting at grid point k). Depth "16" repeats (3, 1.01) with twice the depth.
+
+depth16 (s,a) g alpha | i0 med[min,max] fail | labels: P0 PM PU L0 LM LU as bias/sd/cov | noiseless P: shift0 shift6 mean; L: shift0 shift6 mean
+8     ( 3,1.010) g=0    a=0.0091 | i0 16 [12,24] fail 5 | P0 -18.0/29.6/0.5 PM +5.2/27.6/0.5 PU +5.2/27.6/0.5 L0 +46.8/55.2/0.4 LM +14.1/28.8/0.4 LU +14.1/28.8/0.5 | nP -0.8 +0.1 +0.3 nL +5.9 -1.0 +1.2
+8     ( 3,1.010) g=1    a=0.0091 | i0 2 [2,2] fail 0 | P0 +4129.3/41.2/0.0 PM +1245.8/36.1/0.0 PU +1245.8/36.1/0.8 L0 -98.9/0.0/0.0 LM -73.0/22.1/0.1 LU -73.0/22.1/1.0 | nP +4143.8 +5.7 +1237.5 nL -98.9 -7.2 -73.5
+8     ( 3,1.010) g=10   a=0.0091 | i0 2 [2,3] fail 0 | P0 +6619.9/36.6/0.0 PM +4078.2/277.3/0.0 PU +4078.2/277.3/0.0 L0 +9275.9/1656.8/0.0 LM +1749.1/416.8/0.0 LU +1749.1/416.8/1.0 | nP +6623.0 +685.5 +4085.0 nL +9274.8 -98.9 +1749.0
+8     ( 3,1.100) g=0    a=0.0868 | i0 2 [2,2] fail 0 | P0 -28.2/2.9/0.0 PM -17.0/1.4/0.0 PU -17.0/1.4/0.6 L0 -32.7/4.1/0.0 LM -10.6/1.6/0.0 LU -10.6/1.6/1.0 | nP -29.5 -2.6 -16.8 nL -33.3 -3.8 -9.7
+8     ( 3,1.100) g=1    a=0.0868 | i0 2 [2,2] fail 0 | P0 +177.9/4.8/0.0 PM +36.8/1.7/0.0 PU +36.8/1.7/1.0 L0 -99.9/0.0/0.0 LM -29.2/3.4/0.0 LU -29.2/3.4/1.0 | nP +177.6 -1.9 +37.1 nL -99.9 +0.2 -28.8
+8     ( 3,1.100) g=10   a=0.0868 | i0 2 [2,3] fail 0 | P0 +437.5/10.0/0.0 PM +212.6/32.9/0.0 PU +212.6/32.9/0.3 L0 +362.6/194.3/0.0 LM +16.8/40.2/0.0 LU +16.8/40.2/1.0 | nP +437.5 +11.0 +212.2 nL +363.1 -9.6 +16.6
+8     ( 3,1.300) g=0    a=0.2388 | i0 2 [2,2] fail 0 | P0 -21.1/1.6/0.0 PM -13.3/0.9/0.0 PU -13.3/0.9/0.3 L0 -28.1/3.4/0.0 LM -7.7/1.3/0.0 LU -7.7/1.3/1.0 | nP -20.8 -3.0 -12.9 nL -26.9 -3.2 -7.5
+8     ( 3,1.300) g=1    a=0.2388 | i0 2 [2,2] fail 0 | P0 +34.3/2.0/0.0 PM +3.1/0.7/0.0 PU +3.1/0.7/1.0 L0 -44.6/3.4/0.0 LM -12.1/1.1/0.0 LU -12.1/1.1/1.0 | nP +33.9 -2.1 +3.0 nL -45.0 +0.5 -12.2
+8     ( 3,1.300) g=10   a=0.2388 | i0 2 [2,3] fail 0 | P0 +122.4/2.6/0.0 PM +68.2/8.8/0.0 PU +68.2/8.8/0.2 L0 +150.3/60.2/0.0 LM +9.7/15.1/0.0 LU +9.7/15.1/1.0 | nP +122.3 +7.1 +68.3 nL +150.1 -6.6 +9.9
+8     ( 3,1.600) g=0    a=0.4278 | i0 2 [2,2] fail 0 | P0 -14.1/0.8/0.0 PM -10.5/0.7/0.0 PU -10.5/0.7/0.3 L0 -25.5/1.2/0.0 LM -6.6/1.4/0.0 LU -6.6/1.4/1.0 | nP -14.3 -3.9 -10.9 nL -26.1 -1.9 -6.9
+8     ( 3,1.600) g=1    a=0.4278 | i0 2 [2,2] fail 0 | P0 +11.3/1.6/0.0 PM -1.9/0.7/0.3 PU -1.9/0.7/1.0 L0 -31.7/4.1/0.0 LM -9.2/1.0/0.0 LU -9.2/1.0/1.0 | nP +11.5 -2.5 -1.7 nL -31.4 +0.0 -9.1
+8     ( 3,1.600) g=10   a=0.4278 | i0 2 [2,3] fail 0 | P0 +50.2/3.8/0.0 PM +44.2/2.3/0.0 PU +44.2/2.3/0.0 L0 +129.7/12.8/0.0 LM +19.7/6.8/0.1 LU +19.7/6.8/1.0 | nP +50.0 +14.3 +43.8 nL +129.9 -11.6 +19.0
+8     (20,1.050) g=0    a=0.0163 | i0 2 [2,7] fail 0 | P0 -41.5/20.5/0.4 PM -19.1/5.2/0.4 PU -19.1/5.2/1.0 L0 -36.3/40.5/0.8 LM -8.7/9.8/0.9 LU -8.7/9.8/1.0 | nP -31.2 -6.9 -17.5 nL -38.4 +5.0 -10.1
+8     (20,1.050) g=1    a=0.0163 | i0 2 [2,2] fail 0 | P0 +1667.2/29.2/0.0 PM +443.5/11.3/0.0 PU +443.5/11.3/1.0 L0 -99.4/0.0/0.0 LM -58.1/11.5/0.0 LU -58.1/11.5/1.0 | nP +1669.5 -4.6 +440.7 nL -99.4 +3.5 -58.0
+8     (20,1.050) g=10   a=0.0163 | i0 2 [2,3] fail 0 | P0 +3153.0/32.7/0.0 PM +1773.5/140.4/0.0 PU +1773.5/140.4/0.0 L0 +3796.3/892.7/0.0 LM +625.6/186.7/0.0 LU +625.6/186.7/1.0 | nP +3157.8 +180.1 +1775.6 nL +3818.1 -91.1 +631.9
+16    ( 3,1.010) g=0    a=0.0091 | i0 16 [3,22] fail 5 | P0 -22.5/39.2/0.4 PM -12.7/31.4/0.4 PU -12.7/31.4/0.5 L0 -34.9/41.4/0.5 LM -3.7/49.5/0.3 LU -3.7/49.5/0.5 | nP -7.2 -0.3 -4.1 nL -9.5 -4.8 -2.4
+16    ( 3,1.010) g=1    a=0.0091 | i0 2 [2,2] fail 0 | P0 +4127.5/60.9/0.0 PM +1232.8/30.5/0.0 PU +1232.8/30.5/1.0 L0 -98.9/0.0/0.0 LM -69.6/16.1/0.1 LU -69.6/16.1/1.0 | nP +4123.9 +8.8 +1226.9 nL -98.9 -7.6 -73.0
+
+noiseless plain-slope error (percent) of the 9-point window starting at k (k: error)
+8     ( 3,1.010) g=0     1:-2 3:-36 5:-20 7:-8 9:-1 11:-3 13:-2 15:+2 17:+0 19:-1 21:+1
+8     ( 3,1.010) g=1     1:+5695 3:+2550 5:+499 7:+36 9:-2 11:-3 13:+1 15:+2 17:+2 19:+2 21:-2
+8     ( 3,1.010) g=10    1:+5939 3:+6617 5:+4623 7:+1688 9:+237 11:+14 13:-3 15:-3 17:+0 19:+3 21:+2
+8     ( 3,1.100) g=0     1:-2 3:-30 5:-15 7:-6 9:-4 11:-2 13:+2 15:+1 17:-1 19:-1 21:+0
+8     ( 3,1.100) g=1     1:+299 3:+74 5:-1 7:-3 9:-1 11:+0 13:+0 15:+0 17:+0 19:+1 21:-1
+8     ( 3,1.100) g=10    1:+412 3:+429 5:+255 7:+57 9:+3 11:-0 13:+0 15:+1 17:+1 19:+1 21:-0
+8     ( 3,1.300) g=0     1:-2 3:-23 5:-11 7:-5 9:-3 11:-1 13:+1 15:+0 17:-1 19:-0 21:+1
+8     ( 3,1.300) g=1     1:+66 3:+8 5:-6 7:-4 9:-2 11:-1 13:-0 15:-1 17:-0 19:+0 21:+1
+8     ( 3,1.300) g=10    1:+97 3:+125 5:+84 7:+24 9:+3 11:+0 13:-0 15:-1 17:-1 19:+0 21:+0
+8     ( 3,1.600) g=0     1:-3 3:-18 5:-11 7:-6 9:-3 11:-2 13:-0 15:+0 17:+0 19:-0 21:+0
+8     ( 3,1.600) g=1     1:+24 3:+0 5:-6 7:-4 9:-2 11:-1 13:-0 15:-0 17:+0 19:+0 21:-0
+8     ( 3,1.600) g=10    1:+26 3:+62 5:+55 7:+26 9:+8 11:+1 13:+0 15:-0 17:-0 19:-0 21:+0
+8     (20,1.050) g=0     1:+34 3:-51 5:-21 7:-16 9:-5 11:+4 13:+0 15:+6 17:-14 19:+12 21:-11
+8     (20,1.050) g=1     1:+2488 3:+894 5:+121 7:-3 9:+4 11:-1 13:+3 15:-1 17:-3 19:+1 21:-5
+8     (20,1.050) g=10    1:+2941 3:+3070 5:+1956 7:+546 9:+58 11:-1 13:+2 15:+1 17:-3 19:+4 21:-5
+16    ( 3,1.010) g=0     1:+5 3:-40 5:-23 7:-7 9:-4 11:-1 13:-1 15:+2 17:-1 19:+1 21:+0
+16    ( 3,1.010) g=1     1:+5682 3:+2521 5:+490 7:+37 9:-0 11:-1 13:+0 15:-2 17:-1 19:+1 21:+3
+
+READING
+- The procedure does not transfer. The shift mean with the union interval (PU) has |bias| < 10 percent in 3 of the 15 conditions
+  ((3, 1.3) and (3, 1.6) at g = 1, and (3, 1.01) at g = 0, the last with sd 28 percent and 5 of 10 replicates without a window).
+  With fast-only perturbations it is biased by -10.5 to -19.1 percent; with a slow component by +37 to +4078 percent, except the
+  two conditions above. The union interval covers in some conditions with large bias only because it is wide.
+- The error is systematic: the noiseless shares give the same bias as the sampled labels (for example -16.8 against -17.0 percent
+  at (3, 1.1), g = 0), so it is not label noise.
+- Cause: B2 has no plateau of f, so the plateau cut places the window at the top of the grid. There f is pre-asymptotic: with
+  fast-only perturbations the slope approaches alpha from below; with a slow component the pairs cross the graph x = h(y) smoothly
+  and the slope starts near 1, falling to alpha only below a crossover size that decreases as the slow weight grows. Purely slow
+  perturbations (dy = 0) cross the graph smoothly at every size and give a slope of 1 whatever the fractal exponent.
+- The noiseless profiles show where the asymptotic range begins: for s = 3 the 9-point windows starting at k >= 9 are within -4 to
+  +2 percent for g = 0 and 1, and with g = 10 from k = 13 within +-3 percent; for s = 20 at g = 0 single windows swing between -14
+  and +12 percent at k = 15 to 21 (log-periodic modulation, period ln 20, about 4.3 octaves).
+- Depth: twice the depth at (3, 1.01) gives the same noiseless profile within a few percent; the depth rule is adequate.
+- The fit with a linear correction (L) fails with a slow component (-99 percent at shift 0 for g = 1): the term B eps absorbs the
+  smooth crossing and drives alpha to the lower bound of the search.
+- Limits of this test: five maps, s = 3 and 20 only; (3, 1.01) at g = 0 is confounded by the grid (window start late, 5 of 10
+  replicates failed). The hold-out run planned for B2 was not made, because the procedure under test was not fitted on B2.
+- Consequences: the B1 result of G2-A holds for B1 only, and the replacement of rule 3.2 proposed on 25 Nov 2026 (transfer the
+  procedure) is refuted as stated. The perturbation geometry decides what a finite window measures, so the shock space of rule 1.5
+  (whether shocks include the fast atmospheric variables, and their weight against the slow ocean variables) is part of the
+  estimator. In the foundation model the ocean feeds back on the atmosphere through F1 T next to F0 = 8 in the zonal forcing (F1 = 0.1,
+  T of order 1: about 1 percent), so it is close to a skew product without being one.
+
+ADDENDUM 26 NOV 2026, 09:05: the coupling in the last bullet, checked on an edge track: T = 0.676 at the edge state for sigma0 = 0.9
+(modern/runs/edge_s0900_n2000.log of the project folder), so F1 T = 0.068 beside F0 = 8, 0.8 percent of the zonal forcing. On B2 any
+fast component gives the same asymptotic exponent; a slope of 1 at every size needs exactly slow shocks in an exact skew product, which
+M1 is not, since it is coupled both ways.

@@ -1,0 +1,87 @@
+CONTROLS ASKED FOR BY THE REVIEW OF 27 NOV 2026: VERDICTS (rules committed in 3e59496 before the runs)
+
+R1 position of the edge state without bisection (free trajectories, 0.3 <= t <= 0.6, until within 0.05 of an attractor)
+tag  ntraj  track (T, S)        free (T, S)         dT       dS       sd free (T, S)    sd on (T, S)
+0800     0   (0.7394, 0.7240)   (nan, nan)   +nan  +nan   (nan, nan)  (0.0039, 0.0029) <- outside
+0830   174   (0.7238, 0.6970)   (0.7225, 0.6943)   -0.0013  -0.0027   (0.0049, 0.0080)  (0.0039, 0.0034) 
+0850   200   (0.7127, 0.6774)   (0.7131, 0.6788)   +0.0004  +0.0015   (0.0051, 0.0099)  (0.0042, 0.0041) 
+0870   200   (0.7008, 0.6561)   (0.7012, 0.6585)   +0.0004  +0.0024   (0.0057, 0.0112)  (0.0045, 0.0044) 
+0890   200   (0.6864, 0.6299)   (0.6865, 0.6311)   +0.0001  +0.0011   (0.0053, 0.0100)  (0.0049, 0.0076) 
+0900   200   (0.6741, 0.6088)   (0.6739, 0.6093)   -0.0002  +0.0004   (0.0051, 0.0098)  (0.0041, 0.0056) 
+0910   200   (0.6628, 0.5882)   (0.6627, 0.5888)   -0.0001  +0.0006   (0.0059, 0.0106)  (0.0041, 0.0052) 
+0920   200   (0.6509, 0.5657)   (0.6509, 0.5666)   -0.0000  +0.0009   (0.0054, 0.0104)  (0.0051, 0.0089) 
+0923   200   (0.6470, 0.5582)   (0.6471, 0.5591)   +0.0001  +0.0009   (0.0053, 0.0095)  (0.0047, 0.0069) 
+0926   200   (0.6437, 0.5514)   (0.6439, 0.5522)   +0.0002  +0.0007   (0.0054, 0.0101)  (0.0050, 0.0072) 
+R1 FAILS
+
+Local eigenvalues: track mean of lambda+ (as in the paper), lambda+ at the track mean, mean of lambda+ on the free samples,
+lambda+ at the free mean; on state: slowest eigenvalue at the mean (as in the paper) and its mean along the attractor
+0800  edge 1.636 1.636 nan nan | on 1.521 1.521 | kappa 1.720 recovery 1.445-1.473
+0830  edge 1.452 1.452 1.431 1.431 | on 1.296 1.296 | kappa 1.486 recovery 1.275-1.295
+0850  edge 1.317 1.317 1.331 1.331 | on 1.142 1.142 | kappa 1.330 recovery 1.108-1.143
+0870  edge 1.168 1.168 1.194 1.194 | on 1.009 1.009 | kappa 1.069 recovery 0.975-0.987
+0890  edge 0.984 0.984 0.997 0.997 | on 0.827 0.827 | kappa 0.928 recovery 0.780-0.827
+0900  edge 0.841 0.841 0.849 0.849 | on 0.713 0.713 | kappa 0.686 recovery 0.675-0.724
+0910  edge 0.694 0.694 0.703 0.703 | on 0.584 0.584 | kappa 0.599 recovery 0.531-0.576
+0920  edge 0.531 0.531 0.542 0.542 | on 0.374 0.374 | kappa 0.536 recovery 0.328-0.378
+0923  edge 0.476 0.476 0.486 0.486 | on 0.344 0.344 | kappa 0.483 recovery 0.279-0.351
+0926  edge 0.423 0.423 0.431 0.431 | on 0.298 0.298 | kappa 0.407 recovery 0.225-0.297
+
+R2 own mean atmosphere (exploratory). theta/sigma effective for on state and edge state; distances of the coupled states
+to the fixed points of the unshifted (0) and shifted (1) averaged ocean; rates of the shifted ocean against measured
+0800 on <x>=1.0168 <D>=1.7589 th=1.0023 sg=0.8068 | edge <x>=nan <D>=nan th=nan sg=nan | d_on 0.0045->0.0001 d_edge nan->nan | rec 1.521 vs 1.459 esc nan vs 1.720 (u0 1.547)
+0830 on <x>=1.0143 <D>=1.7598 th=0.9995 sg=0.8373 | edge <x>=1.0314 <D>=1.7602 th=1.0188 sg=0.8375 | d_on 0.0072->0.0001 d_edge 0.0269->0.0015 | rec 1.296 vs 1.285 esc 1.445 vs 1.486 (u0 1.352)
+0850 on <x>=1.0145 <D>=1.7599 th=0.9998 sg=0.8574 | edge <x>=1.0313 <D>=1.7600 th=1.0186 sg=0.8574 | d_on 0.0080->0.0001 d_edge 0.0326->0.0033 | rec 1.143 vs 1.126 esc 1.308 vs 1.330 (u0 1.204)
+0870 on <x>=1.0182 <D>=1.7593 th=1.0039 sg=0.8770 | edge <x>=1.0303 <D>=1.7599 th=1.0176 sg=0.8773 | d_on 0.0055->0.0003 d_edge 0.0360->0.0069 | rec 1.012 vs 0.981 esc 1.145 vs 1.069 (u0 1.035)
+0890 on <x>=1.0200 <D>=1.7591 th=1.0060 sg=0.8969 | edge <x>=1.0304 <D>=1.7596 th=1.0176 sg=0.8971 | d_on 0.0040->0.0005 d_edge 0.0369->0.0040 | rec 0.831 vs 0.803 esc 0.969 vs 0.928 (u0 0.831)
+0900 on <x>=1.0206 <D>=1.7591 th=1.0067 sg=0.9069 | edge <x>=1.0277 <D>=1.7600 th=1.0147 sg=0.9074 | d_on 0.0033->0.0007 d_edge 0.0307->0.0034 | rec 0.718 vs 0.700 esc 0.825 vs 0.686 (u0 0.708)
+0910 on <x>=1.0215 <D>=1.7591 th=1.0077 sg=0.9169 | edge <x>=1.0270 <D>=1.7598 th=1.0139 sg=0.9173 | d_on 0.0022->0.0008 d_edge 0.0303->0.0015 | rec 0.590 vs 0.554 esc 0.690 vs 0.599 (u0 0.558)
+0920 on <x>=1.0209 <D>=1.7595 th=1.0070 sg=0.9271 | edge <x>=1.0260 <D>=1.7598 th=1.0128 sg=0.9273 | d_on 0.0020->0.0001 d_edge 0.0365->0.0043 | rec 0.373 vs 0.353 esc 0.511 vs 0.536 (u0 0.347)
+0923 on <x>=1.0224 <D>=1.7592 th=1.0086 sg=0.9300 | edge <x>=1.0260 <D>=1.7597 th=1.0127 sg=0.9302 | d_on 0.0086->0.0004 d_edge 0.0423->0.0048 | rec 0.346 vs 0.315 esc 0.453 vs 0.483 (u0 0.252)
+0926 on <x>=1.0238 <D>=1.7589 th=1.0102 sg=0.9328 | edge <x>=1.0272 <D>=1.7593 th=1.0141 sg=0.9330 | d_on 0.0256->0.0026 d_edge 0.0598->0.0004 | rec 0.316 vs 0.261 esc 0.426 vs 0.407 (u0 0.080)
+R2a FAILS; R2b FAILS
+
+R3 direct recovery: kick (ensemble mean, n points in fit) and autocorrelation of Psi, against the recovery range
+0800  kick 0.970 (n=121)  acf 3.245 (n=55)  range 1.445-1.473 midpoint 1.459  ratios 0.67 2.22 <- outside
+0830  kick 1.520 (n=86)  acf 2.226 (n=77)  range 1.275-1.295 midpoint 1.285  ratios 1.18 1.73 <- outside
+0850  kick 1.374 (n=89)  acf 2.929 (n=59)  range 1.108-1.143 midpoint 1.126  ratios 1.22 2.60 <- outside
+0870  kick 1.048 (n=103)  acf 2.203 (n=80)  range 0.975-0.987 midpoint 0.981  ratios 1.07 2.25 <- outside
+0890  kick 0.583 (n=185)  acf 1.244 (n=147)  range 0.780-0.827 midpoint 0.803  ratios 0.73 1.55 <- outside
+0900  kick 0.919 (n=136)  acf 0.791 (n=185)  range 0.675-0.724 midpoint 0.700  ratios 1.31 1.13 <- outside
+0910  kick 0.364 (n=313)  acf 0.753 (n=171)  range 0.531-0.576 midpoint 0.554  ratios 0.66 1.36 <- outside
+0920  kick 0.728 (n=163)  acf 0.392 (n=331)  range 0.328-0.378 midpoint 0.353  ratios 2.06 1.11 <- outside
+0923  kick 0.495 (n=248)  acf 0.740 (n=234)  range 0.279-0.351 midpoint 0.315  ratios 1.57 2.35 <- outside
+0926  kick 0.381 (n=252)  acf 0.952 (n=142)  range 0.225-0.297 midpoint 0.261  ratios 1.46 3.65 <- outside
+R3 FAILS
+
+R4 unselected finite-time spectrum of the edge state at 0.9 (descriptive): members=200 lambda=538.9341,1.0838,0.7437,-8.3607,-1190.0024
+   selected (Extended Data Table 1): 537.2, 0.154, -0.587, -5.85, -1178.8; kappa-hat 0.686
+
+R5 escape rate: block-bootstrap interval, thirds of the track, union
+0800  1.720 [1.642, 1.821]  thirds 1.825 1.760 1.743  union [1.642, 1.825]
+0830  1.486 [1.409, 1.572]  thirds 1.538 1.504 1.486  union [1.409, 1.572]
+0850  1.330 [1.280, 1.384]  thirds 1.340 1.325 1.332  union [1.280, 1.384]
+0870  1.069 [1.020, 1.124]  thirds 1.099 1.062 1.092  union [1.020, 1.124]
+0890  0.928 [0.860, 0.996]  thirds 0.928 0.951 0.970  union [0.860, 0.996]
+0900  0.686 [0.646, 0.736]  thirds 0.710 0.712 0.687  union [0.646, 0.736]
+0910  0.599 [0.564, 0.635]  thirds 0.613 0.603 0.588  union [0.564, 0.635]
+0920  0.536 [0.495, 0.568]  thirds 0.561 0.535 0.544  union [0.495, 0.568]
+0923  0.483 [0.458, 0.507]  thirds 0.541 0.468 0.494  union [0.458, 0.541]
+0926  0.407 [0.370, 0.443]  thirds 0.410 0.409 0.409  union [0.370, 0.443]
+
+Recovery range with a block bootstrap over contiguous members (blocks of 8; 95 percent): |lambda3| and |lambda2+lambda3|
+0800  |l3| 1.445 [1.427, 1.461]   |l2+l3| 1.473 [1.448, 1.496]
+0830  |l3| 1.275 [1.260, 1.288]   |l2+l3| 1.295 [1.283, 1.311]
+0850  |l3| 1.108 [1.089, 1.122]   |l2+l3| 1.143 [1.117, 1.171]
+0870  |l3| 0.975 [0.954, 0.995]   |l2+l3| 0.987 [0.955, 1.018]
+0890  |l3| 0.780 [0.761, 0.806]   |l2+l3| 0.827 [0.805, 0.853]
+0900  |l3| 0.675 [0.657, 0.696]   |l2+l3| 0.724 [0.703, 0.746]
+0910  |l3| 0.531 [0.509, 0.550]   |l2+l3| 0.576 [0.559, 0.594]
+0920  |l3| 0.328 [0.306, 0.350]   |l2+l3| 0.378 [0.348, 0.400]
+0923  |l3| 0.279 [0.252, 0.306]   |l2+l3| 0.351 [0.327, 0.377]
+0926  |l3| 0.225 [0.202, 0.247]   |l2+l3| 0.297 [0.272, 0.314]
+
+Fig. 2a trajectories: reached an attractor within 6 time units: on 36, off 98; undecided and assigned by distance: on 0, off 13
+Invariant line between the saddle and the on state, flow along it mu (Psi_on - Psi_sa) s (1 - s): largest relative deviation over 2000 random parameter sets 2.2e-12
+alpha 0.0008: share changes by 0.44 percent over the window; pairs per size for a 20 percent estimate (f = 0.5): 1.4e+06
+alpha 0.0033: share changes by 1.85 percent over the window; pairs per size for a 20 percent estimate (f = 0.5): 8.0e+04

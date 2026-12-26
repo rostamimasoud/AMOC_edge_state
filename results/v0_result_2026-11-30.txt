@@ -1,0 +1,89 @@
+V0 RESULT, 30 Nov 2026 (rule results/decision_rule_step2_predictions_2026-11-30.txt, commit 00bdfc9, section 1.10)
+Outputs: modern/analysis/v0_2026-11-30 of the project folder. Codes: legacy_reproduction/escape_rate_v0.jl, scripts/v0_pulse.jl,
+scripts/v0_batch.sh, this script. Labels: (a), (b) judged; (c), (d) reported, computed after the rule.
+
+Attractor statistics (spin-up 10, 50 time units; O against the stored summaries of the review controls where stored)
+  s0900_f01  O=(0.569552, 0.401906) sd=(0.004074, 0.005569)  C=(0.720976, 0.749161) sd=(0.006723, 0.004380)  stored O_T=0.569552 O_S=0.401906 O_sdT=0.004074 O_sdS=0.005569
+  s0920_f01  O=(0.589327, 0.444760) sd=(0.005146, 0.008921)  C=(0.715861, 0.747873) sd=(0.007217, 0.004779)  stored O_T=0.589327 O_S=0.444760 O_sdT=0.005146 O_sdS=0.008921
+  s0923_f01  O=(0.591921, 0.449206) sd=(0.004716, 0.006886)  C=(0.715526, 0.748041) sd=(0.007232, 0.004879)  stored O_T=0.591921 O_S=0.449206 O_sdT=0.004716 O_sdS=0.006886
+  s0926_f01  O=(0.595436, 0.455620) sd=(0.005048, 0.007169)  C=(0.715307, 0.748293) sd=(0.007286, 0.004911)  stored O_T=0.595436 O_S=0.455620 O_sdT=0.005048 O_sdS=0.007169
+  s0900_f0   O=(0.566578, 0.399277) sd=(0.004419, 0.006242)  C=(0.705225, 0.735160) sd=(0.009222, 0.006167)
+  s0920_f0   O=(0.587299, 0.444398) sd=(0.005840, 0.010106)  C=(0.700362, 0.734153) sd=(0.009148, 0.006087)
+
+(a) Escape counting, sigma0 = 0.900, F1 = 0.1, stored track edge_s0900_n2000
+    box full1, stored window: kappa = 0.6864 (stored 0.6864, |difference| = 0.0e+00, tolerance 5e-04) -> PASS
+    estimator of 1.3/1.4 (reported): kappa = 0.6384, interval [0.6073, 0.6717] (bootstrap over members [0.6073, 0.6717], over start points [0.6063, 0.6726], thirds 0.6526 / 0.6433 / 0.6141), window [1.41, 6.10]
+
+(b) Pulse without feedback, sigma0 = 0.900 (200 pairs, pulse 0.01, window [0.25, 2.5], secondary [0.5, 2.5])
+    r = 0.7025 [0.6952, 0.7101], r' = 0.7038 [0.6960, 0.7114], r/r' = 0.998, e = 0.436379,0.899763
+    95 percent interval of r against the stored range [0.643, 0.677]: does not overlap -> FAIL
+
+(c) Pulse with feedback, sigma0 = 0.900 (reported, not judged)
+    r = 0.6631 [0.2850, 1.4334], r' = 0.5905 [0.1610, 1.4324], r/r' = 1.123, e = 0.429548,0.903044
+    against the stored recovery range [0.675, 0.724]: interval overlaps; r / range ends = 0.982, 0.916
+    (kick test R3 of the review controls: 0.919)
+
+(d) Classes of kappa / r near the fold in the conventions of the rule (reported, computed after the rule)
+    kappa: estimator of 1.3/1.4; r: pulse of (b) without feedback, |local eigenvalue at the on mean| with feedback (single number)
+  with feedback 0.900 (not part of (d): not near the fold; shown for comparison)
+    box: centre (0.6741, 0.6088), half-widths (0.0261, 0.0517), halved: none; gaps in sd (T, S): O (19.25, 27.87), C (3.08, 20.23)
+    kappa = 0.6384 [0.6073, 0.6717] (members [0.6073, 0.6717], start points [0.6063, 0.6726], thirds 0.6526 / 0.6433 / 0.6141), window [1.41, 6.10], N0 = 2845, N(t_end) below max(30, 0.05 N0): true
+    re-entry before t_b: 0.8250 of all members (0.8686 of the members that left) FLAG (re-entry share above 5 percent); outside the box at t = 0: 0.0000; box full1 (stored window) kappa = 0.6864
+    time outside before the re-entry (added after the values were seen): median 0.001, 90th percentile 0.009, share below 0.05: 0.984
+    r = |on_lam_at_mean| = 0.7135
+    kappa / r = 0.895, interval [0.851, 0.941] -> INSIDE
+  without feedback 0.920
+    box: centre (0.6328, 0.5382), half-widths (0.0114, 0.0234), halved: none; gaps in sd (T, S): O (5.84, 6.96), C (6.14, 28.35)
+    kappa = 1.4137 [1.3485, 1.4736] (members [1.3485, 1.4736], start points [1.3423, 1.4879], thirds 1.4196 / 1.4150 / 1.4033), window [0.08, 2.27], N0 = 3285, N(t_end) below max(30, 0.05 N0): true
+    re-entry before t_b: 0.9406 of all members (0.9904 of the members that left) FLAG (re-entry share above 5 percent); outside the box at t = 0: 0.0350; box full1 (stored window) kappa = 0.3470
+    time outside before the re-entry (added after the values were seen): median 0.001, 90th percentile 0.014, share below 0.05: 0.972
+    r = 0.3327 [0.3215, 0.3450] from the pulse (r = 0.3327 [0.3215, 0.3450], r' = 0.3334 [0.3217, 0.3457], r/r' = 0.998, e = 0.434539,0.900653)
+    kappa / r = 4.249, interval [3.909, 4.584] -> ABOVE
+  with feedback 0.920
+    box: centre (0.6509, 0.5657), half-widths (0.0154, 0.0302), halved: none; gaps in sd (T, S): O (8.97, 10.17), C (6.87, 31.79)
+    kappa = 0.7313 [0.6816, 0.7880] (members [0.6938, 0.7724], start points [0.6943, 0.7708], thirds 0.7880 / 0.6816 / 0.7292), window [0.65, 4.81], N0 = 2660, N(t_end) below max(30, 0.05 N0): true
+    re-entry before t_b: 0.9177 of all members (0.9660 of the members that left) FLAG (re-entry share above 5 percent); outside the box at t = 0: 0.0000; box full1 (stored window) kappa = 0.5357
+    time outside before the re-entry (added after the values were seen): median 0.001, 90th percentile 0.008, share below 0.05: 0.983
+    r = |on_lam_at_mean| = 0.3738
+    kappa / r = 1.956, interval [1.823, 2.108] -> ABOVE
+  with feedback 0.923
+    box: centre (0.6470, 0.5582), half-widths (0.0138, 0.0273), halved: none; gaps in sd (T, S): O (8.76, 11.87), C (7.57, 33.32)
+    kappa = 0.7822 [0.7309, 0.8358] (members [0.7403, 0.8262], start points [0.7397, 0.8245], thirds 0.7941 / 0.8358 / 0.7309), window [0.38, 4.33], N0 = 2770, N(t_end) below max(30, 0.05 N0): true
+    re-entry before t_b: 0.9274 of all members (0.9764 of the members that left) FLAG (re-entry share above 5 percent); outside the box at t = 0: 0.0181; box full1 (stored window) kappa = 0.4833
+    time outside before the re-entry (added after the values were seen): median 0.001, 90th percentile 0.008, share below 0.05: 0.984
+    r = |on_lam_at_mean| = 0.3436
+    kappa / r = 2.277, interval [2.127, 2.433] -> ABOVE
+  with feedback 0.926
+    box: centre (0.6437, 0.5514), half-widths (0.0121, 0.0240), halved: none; gaps in sd (T, S): O (7.18, 10.02), C (8.16, 35.21)
+    kappa = 0.9058 [0.8568, 0.9914] (members [0.8568, 0.9561], start points [0.8653, 0.9501], thirds 0.8911 / 0.9914 / 0.8906), window [0.14, 3.54], N0 = 2730, N(t_end) below max(30, 0.05 N0): true
+    re-entry before t_b: 0.9330 of all members (0.9823 of the members that left) FLAG (re-entry share above 5 percent); outside the box at t = 0: 0.0293; box full1 (stored window) kappa = 0.4070
+    time outside before the re-entry (added after the values were seen): median 0.001, 90th percentile 0.012, share below 0.05: 0.979
+    r = |on_lam_at_mean| = 0.2978
+    kappa / r = 3.041, interval [2.877, 3.329] -> ABOVE
+
+OVERALL: V0 FAILS ((a) PASS, (b) FAIL)
+
+Diagnostics, added after the values were seen (not judged): |local eigenvalue of the averaged-ocean Jacobian at the on mean| without feedback:
+  s0900_f0: 0.7183 (pulse r = 0.7025)
+  s0920_f0: 0.3595 (pulse r = 0.3327)
+  At 0.900 the pulse r lies between the stored recovery range (from the on-attractor spectrum) and this local eigenvalue.
+  Re-entries: at every value at least 82 percent of the members leave the box of 1.4 and come back, about 98 percent of them
+  within 0.05 time units (fast crossings of the box edge). At 0.900 the box contains the whole track (no member starts outside)
+  and kappa is close to that of box full1; near the fold the half-width in T is smaller than the half-range of the track in T
+  (box full1 half-widths below) and 2 to 3.5 percent of the members start outside the box.
+  s0900_f01: box 1.4 half-widths (T, S) = (0.0261, 0.0517); box full1 half-widths = (0.0160, 0.0140)
+  s0920_f0: box 1.4 half-widths (T, S) = (0.0114, 0.0234); box full1 half-widths = (0.0169, 0.0167)
+  s0920_f01: box 1.4 half-widths (T, S) = (0.0154, 0.0302); box full1 half-widths = (0.0169, 0.0177)
+  s0923_f01: box 1.4 half-widths (T, S) = (0.0138, 0.0273); box full1 half-widths = (0.0196, 0.0204)
+  s0926_f01: box 1.4 half-widths (T, S) = (0.0121, 0.0240); box full1 half-widths = (0.0171, 0.0186)
+
+Choices not fixed by the rule (made before any value was seen):
+  - mean of E = mean of T and S over the track after the spin-up (the centre of the box of 1.3);
+  - bootstrap of 1.3 over single members (the 5 perturbed members of a start point counted separately); the bootstrap over start
+    points is reported beside it; percentiles 2.5 and 97.5 percent; thirds fitted with their own N0, t_a and t_b;
+  - exclusion check failing: every half-width with gap below 3 sd against the failing attractor is halved (both, since the
+    condition fails only when both coordinates fail); O and C statistics from spin-up 10 and 50 time units of the stored
+    attractor points (protocol of the review controls);
+  - re-entry share: members that left the box and are inside it again at an output time up to t_b, over all members;
+  - pulse: D sampled every 0.01 time units; fit over all samples in the window; pairs from one on-attractor run;
+  - integration of the escape members continued past the stop of driver 2 while N >= max(30, 0.05 N0), up to 40 time units.
