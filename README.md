@@ -14,7 +14,7 @@ src holds the model definitions and estimators. scripts holds the runs that prod
 
 ## Inputs
 
-Large model outputs and edge tracks stay outside the repository. The scripts read them from a data folder passed as an argument. The legacy_reproduction scripts set EDGETRACK_SRC to the src folder of the foundation repository amoc-edgetrack by Oliver Mehling (MIT licence, text in LICENSE-THIRD-PARTY-amoc-edgetrack.txt).
+The scripts read the model outputs and edge tracks from a data folder passed as an argument. The legacy_reproduction scripts set EDGETRACK_SRC to the src folder of the foundation repository amoc-edgetrack by Oliver Mehling (MIT licence, text in LICENSE-THIRD-PARTY-amoc-edgetrack.txt).
 
 ## Licence
 
